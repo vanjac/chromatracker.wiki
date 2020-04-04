@@ -60,9 +60,9 @@ The output of the samples is modified by an Audio Effect chain. Properties of Au
 **Has ID**
 
 **Properties:**
-- Volume Envelope: default is sustain at full volume and a short release, with full Velocity scale. Center point is zero.
-- Pitch Envelope (optional). Center point is zero (pan center).
-- Panning (automation target)
+- Volume Envelope: default is sustain at full volume and a short release, with full Velocity scale. Center is zero, scale variation.
+- Pitch Bend Envelope (optional). Center is zero (no change), offset variation.
+- Panning (automation target). Center is zero (pan center), offset variation.
 - Pitch Pan Separation: center pitch, separation
 - Fadeout rate: fadeout starts after release at the end of the Volume envelope, or after receiving a Note Fade event.
 - New Note Action "NNA" (Cut, Continue, Release, Fade): this is the default action when a Note is interrupted by another note in a Pattern.
@@ -83,7 +83,6 @@ All waveforms are 32-bit float, can be mono or stereo. *(TODO sample rate?)* Sam
 **Properties:**
 - Base note: the note that the waveform is pitched to at its default playback rate *(TODO what is default?)*
 - Finetune
-- Fixed velocity on/off: whether volume should be constant or change with note velocity
 - Fixed pitch on/off: whether pitch should be constant or change with note pitch
 - Interpolation mode (None, Linear, etc...)
 - Playback mode (Normal, One-shot, Loop, Sustain Loop): Normal plays once and stops on note release. One-shot plays through once, ignoring note release. Loop plays and loops forever, ignoring note release. Sustain Loop plays and loops until note release, then completes the sample.
@@ -113,6 +112,8 @@ An envelope can control any parameter of an Audio Effect in an Instrument which 
 
 Envelopes change the parameter over time and respond to Note On/Release events.
 
+Parameters have a Min, Max, and Center value for editing envelope points.
+
 **Properties:**
 - Interpolation (Linear, Step)
 - Points: each point has a time (ticks) and a parameter value, forming a series of line segments on a graph. There is always at least one point at time 0.
@@ -120,10 +121,8 @@ Envelopes change the parameter over time and respond to Note On/Release events.
     - Start point, end point
 - Release loop on/off: Section of points that always loops. Release loop must come after the sustain loop (if enabled) and must not overlap.
     - Start point, end point
-- Scaling: these options cause the range of values of the envelope to scale
-    - Velocity scale (percent): envelope values will scale based on the velocity of the Note (could change over time)
-    - Random scale: *TODO*
-    - Center point value: the center of scaling. This is predefined for some parameters and movable for others.
+- Velocity scale: envelope values will scale around the Center value based on the velocity of the Note (could change over time). 0 is constant scale, 1 is linear scale.
+- Random variation: Parameters define two types of random variation: offset and scale. For offset parameters, random variation is a range for offsetting the parameter value (applied after velocity scale). For scale parameters, random variation is a maximum percentage that the envelope value could be reduced around the Center value.
 
 ## Track
 
@@ -192,7 +191,7 @@ Changes the value of a Track Group Audio Effect parameter. This change is not pe
 
 - Audio Effect ID (omit to use previous)
 - Parameter name (omit to use previous)
-- Value (omit to use previous)
+- Value (omit to use previous) *(TODO what about negative values?)*
 - Control command: applies velocity effect to Value, pitch ignored
 - Control parameter
 
@@ -232,7 +231,8 @@ Causes playback to skip events after this one until the next event on the Track,
     - Portamento up, down (rate)
     - Fine portamento up, down (rate)
     - Velocity up, down (rate)
-    - Portamento to note (Note Change only): slide to the specified pitch and velocity in the event from current state. Pitch units are used for the rate, velocity scales proportionally to reach its value at the same time. *(TODO: what if pitch doesn't change? instrument portamento uses time units, but that doesn't match other slides)*
+    - Portamento to pitch: slide to the specified pitch and velocity in the event from current state. Pitch units are used for the rate, velocity scales proportionally to reach its value at the same time as pitch. If used in a Note On event, pitch will bend from the previous note pitch, but velocity will not.
+    - Slide to velocity: slide to the specified velocity from the current value. Pitch bends at the Instrument default portamento. If used in a Note On event, velocity will bend from the previous note velocity, but pitch will not.
 - Slice (Note On only): start Instrument samples from the specified slice number, if available.
 - Finetune: alter the tuning of the pitch
 
