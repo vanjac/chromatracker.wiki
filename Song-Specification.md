@@ -4,7 +4,7 @@
 
 - **Tick:** Smallest possible unit of time. 192 ticks per quarter note. The length of a tick changes based on tempo.
 - **Tempo:** Beats per minute, where a quarter note is a beat.
-- **Pitch:** Always on a logarithmic scale, sometimes in semitones, sometimes in cents
+- **Pitch:** Always on a logarithmic scale, sometimes in semitones, sometimes in cents. Note pitches range 10 octave (120 notes) from C-0 to B-9. C-5 is "middle C."
 
 ### ID
 
