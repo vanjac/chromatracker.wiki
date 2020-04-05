@@ -148,7 +148,7 @@ A sequence of Events. One event can play at a time.
 
 A command for playback, including note control and automation. Events have a timecode (ticks) in the pattern.
 
-Event data is stored and displayed in a set of Columns. The first column generally determines the type of event, and the rest are interpreted differently depending on the type. Columns can contain numbers, object IDs, and other codes.
+Event data is stored and displayed in a set of Columns. The first column generally determines the type of event, and the rest are interpreted differently depending on the type. Columns can contain numbers, object IDs, and other codes. The number *100* is represented as `++`.
 
 **Properties:**
 - Time (ticks)
@@ -163,7 +163,7 @@ Starts a note. If a note was previously playing, triggers the NNA.
 Columns: 
 - Instrument ID
 - Pitch (C-0 to B-9)
-- Velocity (0 to 64)
+- Velocity (0 to 100, 100 if empty)
 - Control command, one of a set of symbols (see list below)
 - Control parameter: parameter for the control command, can be a number or Modulation Effect ID.
 
@@ -190,7 +190,7 @@ Changes the value of a Track Group Audio Effect parameter. This change is not pe
 
 - Audio Effect ID (omit to use previous)
 - Parameter name (omit to use previous)
-- Value (omit to use previous) *(TODO what about negative values?)*
+- Value (omit to use previous). The Min/Max values of the parameter are mapped to the range 0-100.
 - Control command: applies velocity effect to Value, pitch ignored
 - Control parameter
 
