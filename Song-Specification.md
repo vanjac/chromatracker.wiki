@@ -78,11 +78,10 @@ The output of the samples is modified by an Audio Effect chain. Properties of Au
 
 A single audio waveform used to generate sound for a Note. Can respond to Note On/Release events by playing/looping sections. Can mix itself with previous samples in the list. Since instrument volume is controlled by an envelope, Samples can continue to play after release.
 
-All waveforms are 32-bit float, can be mono or stereo. *(TODO sample rate?)* Sample amplitude/panning is controlled by the values of the waveform itself.
+All waveforms are 32-bit float, can be mono or stereo. Sample amplitude/panning is controlled by the values of the waveform itself.
 
 **Properties:**
-- Base note: the note that the waveform is pitched to at its default playback rate *(TODO what is default?)*
-- Finetune
+- C-5 frequency: sample playback frequency for C-5. Editor has controls to transpose this value by semitones.
 - Fixed pitch on/off: whether pitch should be constant or change with note pitch
 - Interpolation mode (None, Linear, etc...)
 - Playback mode (Normal, One-shot, Loop, Sustain Loop): Normal plays once and stops on note release. One-shot plays through once, ignoring note release. Loop plays and loops forever, ignoring note release. Sustain Loop plays and loops until note release, then completes the sample.
