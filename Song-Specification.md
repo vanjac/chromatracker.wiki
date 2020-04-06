@@ -231,8 +231,7 @@ Causes playback to skip events after this one until the next event on the Track,
     - Portamento up, down (rate)
     - Fine portamento up, down (rate)
     - Velocity up, down (rate)
-    - Portamento to pitch: slide to the specified pitch and velocity in the event from current state. Pitch units are used for the rate, velocity scales proportionally to reach its value at the same time as pitch. If used in a Note On event, pitch will bend from the previous note pitch, but velocity will not.
-    - Slide to velocity: slide to the specified velocity from the current value. Pitch bends at the Instrument default portamento. If used in a Note On event, velocity will bend from the previous note velocity, but pitch will not.
+    - Portamento to pitch (*8 ticks): slide to the specified pitch and velocity in the event from current state. Parameter is time to reach target in units of 8 ticks. If used in a Note On event, pitch will bend from the previous note pitch, but velocity will not.
 - Slice (Note On only): start Instrument samples from the specified slice number, if available.
 - Finetune: alter the tuning of the pitch
 
