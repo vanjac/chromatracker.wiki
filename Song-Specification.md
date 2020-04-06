@@ -198,8 +198,8 @@ Changes the value of a Track Group Audio Effect parameter. This change is not pe
 
 The same rules about automation events apply to tempo. This is a special automation event that doesn't target a particular Audio Effect.
 
-- `Te`
-- `mpo`
+- `Tm`
+- `p ` + Tempo upper digit
 - Tempo (BPM) (omit to use previous)
 - Control command: applies velocity command to Tempo
 - Control parameter
@@ -210,8 +210,8 @@ Causes playback of the Page to pause for a period of time.
 
 - `Pa`
 - `use`
+- empty
 - Pause time (ticks)
-- Pause time contd.
 - Pause time contd.
 
 ### Skip
