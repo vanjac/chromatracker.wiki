@@ -207,7 +207,7 @@ The same rules about automation events apply to tempo. This is a special automat
 
 ### Pause
 
-Causes playback of the Page to pause for a period of time.
+Causes playback of the Page to pause for a period of time. Notes, envelopes, slides, and modulation effects still continue while paused.
 
 - `Pa`
 - `use`
