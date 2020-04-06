@@ -90,6 +90,8 @@ All waveforms are 32-bit float, can be mono or stereo. Sample amplitude/panning 
     - Start location, End location
     - Auto cross fade: fade at the loop point to mask cuts
 - Cue points: a set of numbered starting locations in the audio, controlled by Note On events.
+
+**Instrument properties** for each sample:
 - Key range start/end: the sample will only play for pitches inside this range. This is used to build key maps of different samples in the instrument. Ranges can overlap for samples to mix with each other based on modulation mode.
 - Modulation mode (None, FM, Ring): controls how the sample combines with the previous samples in the chain. With None the sample mixes with the previous samples. With FM the previous samples modulate the frequency of the sample. With Ring the previous samples modulate the amplitude of the sample.
     - For FM or Ring: Modulation amount
