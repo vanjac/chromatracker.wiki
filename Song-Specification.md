@@ -116,7 +116,6 @@ Envelopes change the parameter over time and respond to Note On/Release events.
 Parameters have a Min and Max value for editing envelope points, with a center line at 0.
 
 **Properties:**
-- Interpolation (Linear, Step)
 - Points: each point has a time (ticks) and a parameter value, forming a series of line segments on a graph. There is always at least one point at time 0.
 - Sustain loop on/off: A section of points that loops while the note is held.
     - Start point, end point
