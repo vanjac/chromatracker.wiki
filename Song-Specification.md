@@ -60,9 +60,9 @@ The output of the samples is modified by an Audio Effect chain. Properties of Au
 **Has ID**
 
 **Properties:**
-- Volume Envelope: default is sustain at full volume and a short release, with full Velocity scale. Center is zero, scale variation.
-- Pitch Bend Envelope (optional). Center is zero (no change), offset variation.
-- Panning (automation target). Center is zero (pan center), offset variation.
+- Volume Envelope: default is sustain at full volume and a short release, with full Velocity scale. Scale variation.
+- Pitch Bend Envelope (optional). Zero is no change. Offset variation.
+- Panning (automation target). Offset variation.
 - Pitch Pan Separation: center pitch, separation
 - Fadeout rate: fadeout starts after release at the end of the Volume envelope, or after receiving a Note Fade event.
 - New Note Action "NNA" (Cut, Continue, Release, Fade): this is the default action when a Note is interrupted by another note in a Pattern.
@@ -111,7 +111,7 @@ An envelope can control any parameter of an Audio Effect in an Instrument which 
 
 Envelopes change the parameter over time and respond to Note On/Release events.
 
-Parameters have a Min, Max, and Center value for editing envelope points.
+Parameters have a Min and Max value for editing envelope points, with a center line at 0.
 
 **Properties:**
 - Interpolation (Linear, Step)
@@ -120,8 +120,8 @@ Parameters have a Min, Max, and Center value for editing envelope points.
     - Start point, end point
 - Release loop on/off: Section of points that always loops. Release loop must come after the sustain loop (if enabled) and must not overlap.
     - Start point, end point
-- Velocity scale: envelope values will scale around the Center value based on the velocity of the Note (could change over time). 0 is constant scale, 1 is linear scale.
-- Random variation: Parameters define two types of random variation: offset and scale. For offset parameters, random variation is a range for offsetting the parameter value (applied after velocity scale). For scale parameters, random variation is a maximum percentage that the envelope value could be reduced around the Center value.
+- Velocity scale: envelope values will scale based on the velocity of the Note (could change over time). 0 is constant scale, 1 is linear scale.
+- Random variation: Parameters define two types of random variation: offset and scale. For offset parameters, random variation is a range for offsetting the parameter value (applied after velocity scale). For scale parameters, random variation is a maximum percentage that the envelope value could be reduced.
 
 ## Track
 
