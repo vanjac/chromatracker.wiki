@@ -191,7 +191,7 @@ Changes the value of a Track Group Audio Effect parameter. This change is not pe
 - Audio Effect ID (omit to use previous)
 - Parameter name (omit to use previous)
 - Value (omit to use previous). The Min/Max values of the parameter are mapped to the range 0-100.
-- Control command: applies velocity effect to Value, pitch ignored
+- Control command: applies velocity command to Value, pitch ignored
 - Control parameter
 
 ### Tempo
@@ -201,7 +201,7 @@ The same rules about automation events apply to tempo. This is a special automat
 - `Te`
 - `mpo`
 - Tempo (BPM) (omit to use previous)
-- Control command: applies velocity effect to Tempo
+- Control command: applies velocity command to Tempo
 - Control parameter
 
 ### Pause
@@ -239,7 +239,7 @@ Similar control commands have shared "memory" for their parameters so they can c
 
 ## Modulation Effect
 
-A step sequenced LFO effect applied to a note, or automated parameter. Applies variations to a base pitch and velocity over time. Can also include note retrigger points.
+A step-sequenced LFO applied to a note, or automated parameter. Applies variations to a base pitch and velocity over time. Can also include note retrigger points.
 
 When applied to automation, the Velocity curve is used to modify the automation value, and the other components are ignored.
 
