@@ -84,7 +84,7 @@ All waveforms are 32-bit float, can be mono or stereo. Sample amplitude/panning 
 - C-5 frequency: sample playback frequency for C-5. Editor has controls to transpose this value by semitones.
 - Fixed pitch on/off: whether pitch should be constant or change with note pitch
 - Interpolation mode (None, Linear, etc...)
-- Playback mode (Normal, One-shot, Loop, Sustain Loop): Normal plays once and stops on note release. One-shot plays through once, ignoring note release. Loop plays and loops forever, ignoring note release. Sustain Loop plays and loops until note release, then completes the sample.
+- Playback mode (Normal, Loop, Sustain Loop): Normal plays through once. Loop plays and loops forever. Sustain Loop plays and loops until note release, then completes the sample.
 - Loop (if enabled):
     - Loop type (Forward, Ping-pong)
     - Start location, End location
