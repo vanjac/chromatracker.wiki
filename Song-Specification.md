@@ -183,7 +183,7 @@ Columns:
 
 Columns:
 - `==` / `^^` / `~~`
-- empty...
+- Same as Note Change... (control the released note)
 
 ### Automation
 
