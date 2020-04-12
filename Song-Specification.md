@@ -8,7 +8,7 @@
 
 ### ID
 
-2 character identifier for various objects, to be referenced by Events or Pages. First character is a capital letter, second is a capital letter or number.
+2 character identifier for various objects, to be referenced by Events or Pages. First character must be a capital letter; second can be a capital letter, number, or space.
 
 Identifies:
 - Instruments
