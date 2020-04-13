@@ -13,7 +13,6 @@
 Identifies:
 - Instruments
 - Modulation Effects
-- Patterns
 - Track Audio Effects
     - Track Groups share their ID with their Mixer Effect.
 
@@ -65,7 +64,7 @@ The output of the samples is modified by an Audio Effect chain. Properties of Au
 - Panning (automation target). Offset variation.
 - Pitch Pan Separation: center pitch, separation
 - Fadeout rate: fadeout starts after release at the end of the Volume envelope, or after receiving a Note Fade event.
-- New Note Action "NNA" (Cut, Continue, Release, Fade): this is the default action when a Note is interrupted by another note in a Pattern.
+- New Note Action "NNA" (Cut, Continue, Release, Fade): this is the default action when a Note is interrupted by another note in the track.
 - Default Modulation Effect (ID): applied to notes unless another effect is specified.
 - Default portamento (ticks): when a note changes pitch, if no portamento is specified, this is the default time to slide to the new pitch/velocity
 
@@ -126,7 +125,7 @@ Parameters have a Min and Max value for editing envelope points, with a center l
 
 ## Track
 
-A channel for playing Events and mixing audio from Notes. Each track has its own set of Patterns for triggering events, and can select pattern one to play at a time.
+A channel for playing Events and mixing audio from Notes. Each track has its own set of Patterns for triggering events, and can select pattern one to play at a time. Patterns are numbered 00 - 99.
 
 During playback the track maintains a set of currently playing Notes. These include at most one note being held, and others that have been released but not ended yet. The track mixes all note audio together for processing by Track Groups.
 
@@ -137,10 +136,9 @@ During playback the track maintains a set of currently playing Notes. These incl
 
 A sequence of Events. One event can play at a time.
 
-**Has ID**
-
 **Properties:**
 - Length (ticks)
+- Color (like ID)
 
 **Contains:**
 - Events
@@ -263,7 +261,7 @@ Pages are arranged in order to build a song.
 
 **Properties:**
 - Length (ticks)
-- Pattern IDs for each track.
+- Pattern numbers for each track.
 
 ## Track Group
 
