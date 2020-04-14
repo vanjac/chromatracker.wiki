@@ -172,8 +172,8 @@ Alters the pitch/velocity of a previously playing note. If no Slide command is u
 
 Columns:
 - Empty
-- Target pitch (omit to use previous)
-- Target velocity (omit to use previous)
+- Target pitch (omit to keep existing)
+- Target velocity (omit to keep existing)
 - Control command
 - Control parameter
 
@@ -189,7 +189,7 @@ Changes the value of a Track Group Audio Effect parameter. This change is not pe
 
 - Audio Effect ID (omit to use previous)
 - Parameter name (omit to use previous)
-- Value (omit to use previous). The Min/Max values of the parameter are mapped to the range 0-100.
+- Value (omit to keep existing). The Min/Max values of the parameter are mapped to the range 0-100.
 - Control command: applies velocity command to Value, pitch ignored
 - Control parameter
 
@@ -199,7 +199,7 @@ The same rules about automation events apply to tempo. This is a special automat
 
 - `Tm`
 - `p ` + Tempo upper digit
-- Tempo (BPM) (omit to use previous)
+- Tempo (BPM) (omit to keep existing)
 - Control command: applies velocity command to Tempo
 - Control parameter
 
@@ -233,7 +233,7 @@ Causes playback to skip events after this one until the next event on the Track,
 - Slice (Note On only): start Instrument samples from the specified slice number, if available.
 - Finetune: alter the tuning of the pitch
 
-Similar control commands have shared "memory" for their parameters so they can continue if a parameter is not specified, or if it doesn't match the command type. Control continues until the next event.
+Similar control commands have shared "memory" for their parameters so they can continue if a parameter is not specified, or if it doesn't match the command type. Control continues until the next Note event.
 
 ## Modulation Effect
 
