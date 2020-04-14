@@ -233,7 +233,9 @@ Causes playback to skip events after this one until the next event on the Track,
 - Slice (Note On only): start Instrument samples from the specified slice number, if available.
 - Finetune: alter the tuning of the pitch
 
-Similar control commands have shared "memory" for their parameters so they can continue if a parameter is not specified, or if it doesn't match the command type. Control continues until the next Note event.
+Control continues until the next Note event.
+
+Each control command has "memory" for its parameter so it can continue if a parameter is not specified, or if it doesn't match the command type. (Modulation variations share memory with both the slide and modulation components.)
 
 ## Modulation Effect
 
