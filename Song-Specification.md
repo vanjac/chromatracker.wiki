@@ -4,7 +4,7 @@
 
 - **Tick:** Smallest possible unit of time. 192 ticks per quarter note. The length of a tick changes based on tempo.
 - **Tempo:** Beats per minute, where a quarter note is a beat.
-- **Pitch:** Always on a logarithmic scale, sometimes in semitones, sometimes in cents. Note pitches range 10 octave (120 notes) from C-0 to B-9. C-5 is "middle C."
+- **Pitch:** Always on a logarithmic scale, sometimes in semitones, sometimes in cents. Note pitches range 10 octaves (120 notes) from C-0 to B-9. C-5 is "middle C."
 
 ### ID
 
@@ -105,6 +105,9 @@ Parameters can optionally support automation. These are controlled by envelopes 
 For instruments, incoming and outgoing audio can have a special flag to indicate that the note is complete.
 
 **Has ID** (Track Group effects only)
+
+**Properties:**
+- Bypass on/off (Mixer effects have Mute instead)
 
 ## Envelope
 
@@ -269,7 +272,7 @@ Pages are arranged in order to build a song.
 
 Groups adjacent (contiguous) tracks or other groups together, creating a hierarchy. Each Track is part of its own individual Track Group, and at the top there is a Master Group which groups everything together.
 
-The Track Group mixes its components' audio together, and applies an Audio Effect Chain. All Track Groups have a Mixer Audio Effect at the end of their chain which adjusts volume and panning.
+The Track Group mixes its components' audio together, and applies an Audio Effect Chain. All Track Groups have a Mixer Audio Effect at the end of their chain which adjusts volume, panning, and mute.
 
 **Contains:**
 - Audio Effects (chain)
