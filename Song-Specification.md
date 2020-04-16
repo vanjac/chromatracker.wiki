@@ -230,7 +230,7 @@ Causes playback to skip events after this one until the next event on the Track,
 
 - None (empty)
 - Portamento up, down (rate)
-- Tune (cents): offset the current pitch of the note. If a Portamento to Note is in progress, also offset the target pitch. 50 is no change, 0 is quarter step down, 100 is quarter step up.
+- Tune (cents): offset the current pitch of the note. If a Portamento to Note is in progress, offset the target pitch instead. 50 is no change, 0 is quarter step down, 100 is quarter step up.
 - Velocity up, down (rate): rate is given in percentage points per 24 ticks (or 1/24th percentage points per tick)
 - Portamento to pitch (*8 ticks): slide to the specified pitch and velocity in the event from current state. Parameter is time to reach target in units of 8 ticks. If used in a Note On event, pitch will bend from the previous note pitch, but velocity will not.
 - Slice: start/restart Instrument samples from the specified slice number, if available. Future Modulation retrigger events will start from this slice, until the next note.
