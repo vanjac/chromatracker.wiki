@@ -230,11 +230,10 @@ Causes playback to skip events after this one until the next event on the Track,
 - Modulation: apply the specified Modulation Effect to the note.
 - Slides: all of these have a variation with Modulation also enabled:
     - Portamento up, down (rate)
-    - Fine portamento up, down (rate)
+    - Tune up, down (cents): offset the pitch of the current note. For Note Change events with a specified pitch, offset the target pitch of the instrument portamento.
     - Velocity up, down (rate): rate is given in percentage points per 24 ticks (or 1/24th percentage points per tick)
     - Portamento to pitch (*8 ticks): slide to the specified pitch and velocity in the event from current state. Parameter is time to reach target in units of 8 ticks. If used in a Note On event, pitch will bend from the previous note pitch, but velocity will not.
 - Slice (Note On only): start Instrument samples from the specified slice number, if available.
-- Finetune: alter the tuning of the pitch
 
 Control continues until the next Note event.
 
