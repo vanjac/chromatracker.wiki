@@ -226,18 +226,18 @@ Causes playback to skip events after this one until the next event on the Track,
 
 ## Control Commands
 
+**All* control commands have a variation with Modulation applied to the note. The Modulation Effect is set whenever a Modulation ID is given in the parameter column. (When a new note begins the previous note modulation will no longer change, same applies for other control parameters.)
+
 - None (empty)
-- Modulation: apply the specified Modulation Effect to the note.
-- Slides: all of these have a variation with Modulation also enabled:
-    - Portamento up, down (rate)
-    - Tune up, down (cents): offset the pitch of the current note. For Note Change events with a specified pitch, offset the target pitch of the instrument portamento.
-    - Velocity up, down (rate): rate is given in percentage points per 24 ticks (or 1/24th percentage points per tick)
-    - Portamento to pitch (*8 ticks): slide to the specified pitch and velocity in the event from current state. Parameter is time to reach target in units of 8 ticks. If used in a Note On event, pitch will bend from the previous note pitch, but velocity will not.
-- Slice (Note On only): start Instrument samples from the specified slice number, if available.
+- Portamento up, down (rate)
+- Tune up, down (cents): offset the pitch of the current note. For Note Change events with a specified pitch, offset the target pitch of the instrument portamento.
+- Velocity up, down (rate): rate is given in percentage points per 24 ticks (or 1/24th percentage points per tick)
+- Portamento to pitch (*8 ticks): slide to the specified pitch and velocity in the event from current state. Parameter is time to reach target in units of 8 ticks. If used in a Note On event, pitch will bend from the previous note pitch, but velocity will not.
+- Slice: start/restart Instrument samples from the specified slice number, if available. Future Modulation retrigger events will start from this slice, until the next note.
 
 Control continues until the next Note event.
 
-Each control command has "memory" for its parameter so it can continue if a parameter is not specified, or if it doesn't match the command type. (Modulation variations share memory with both the slide and modulation components.)
+Each control command has "memory" for its parameter so it can continue if a parameter is not specified, or if a Modulation ID is given instead.
 
 ## Modulation Effect
 
