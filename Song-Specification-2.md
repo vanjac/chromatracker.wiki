@@ -44,9 +44,6 @@ Instruments use a set of Samples to generate audio. The samples are ordered in a
 - Pitch Bend envelope, scale factor
 - Pitch pan separation, center pitch
 - Fadeout rate: fadeout starts after note off at the end of the Volume envelope, or after receiving a Note Fade event.
-- Filter type
-- Filter frequency envelope
-- Filter parameters: resonance, saturation
 
 **Contains:**
 - Samples (ordered list)
@@ -126,10 +123,11 @@ Controls a note playing in the track. Note events have 3 columns: Instrument, Pi
 2 characters. Controls the playback of the note. Possible values:
 
 - Instrument ID: start a note with the specified instrument. If a note was previously playing, trigger the NNA. Use default pitch/velocity if either is not specified.
+- (empty): alter the pitch/velocity of a previously playing note, or modify effects. If a pitch is given and no Glide command is used, the Instrument default glide will be applied.
 - `==`: Note Off. Note can still be controlled by events until a new note starts
 - `^^`: Note Cut. Note ends and cannot be resumed.
 - `~~`: Note Fade
-- (empty): alter the pitch/velocity of a previously playing note, or modify effects. If a pitch is given and no Glide command is used, the Instrument default glide will be applied.
+- `<<`: Apply these pitch/velocity/effects to the track to the left. Appends to the event at this time if there is one.
 
 ### Pitch column
 
@@ -155,6 +153,10 @@ Effect commands (mostly borrowed from Renoise):
 - `I` Fade velocity in: given in velocity units per 1/8th of a quarter note (can be greater than 0x80)
 - `O` Fade velocity out
 - `T` Tremolo
+- `P` Set panning. `00` = full left, `40` = center, `80` = full right
+- `J` Panning slide left
+- `K` Panning slide right
+- `N` Auto pan
 - `S` Sample offset/slice
 - `B` Backwards
 - `R` Retrigger: from the current point in the sample
