@@ -127,7 +127,7 @@ Controls a note playing in the track. Note events have 3 columns: Instrument, Pi
 - `==`: Note Off. Note can still be controlled by events until a new note starts
 - `^^`: Note Cut. Note ends and cannot be resumed.
 - `~~`: Note Fade
-- `<<`: Apply these pitch/velocity/effects to the track to the left. Appends to the event at this time if there is one.
+- `<<`: Apply these pitch/velocity/effects to the track to the left. Appends to the event at this time if there is one. If two combined events both contain pitches and one contains a Glide effect, the Glide effect will use its own pitch as the target and the other pitch will be set as the current.
 
 ### Pitch column
 
