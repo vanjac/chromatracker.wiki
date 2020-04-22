@@ -144,7 +144,6 @@ Both the pitch and velocity columns can contain Effect commands instead of their
 Effects continue until the next event.
 
 Effect commands (mostly borrowed from Renoise):
-- `A` Arpeggio
 - `U` Slide pitch up: TODO what units?
 - `D` Slide pitch down
 - `G` Glide to note
@@ -154,12 +153,11 @@ Effect commands (mostly borrowed from Renoise):
 - `O` Fade velocity out
 - `T` Tremolo
 - `P` Set panning. `00` = full left, `40` = center, `80` = full right
-- `J` Panning slide left
-- `K` Panning slide right
+- `L` Panning slide left
+- `R` Panning slide right
 - `N` Auto pan
 - `S` Sample offset/slice
-- `B` Backwards
-- `R` Retrigger: from the current point in the sample
+- `B` Backwards: `00` play forwards, any other value play backwards. Play from current point, or from end if Note On event.
 
 ## Playback Event
 
