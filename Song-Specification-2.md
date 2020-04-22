@@ -73,7 +73,7 @@ Envelopes automate parameters of an Instrument, responding to Note On/Off events
 
 **Properties:**
 - Points: each point has a time (ticks) and a parameter value, forming a series of line segments on a graph. There is always at least one point at time 0.
-- Sustain time / off, if Point mode: envelope pauses here while note is held
+- Sustain time / off: envelope pauses here while note is held
 - Loop on/off: Section of envelope that loops. Must come after sustain point (if enabled)
     - Start time, end time
     - Loop mode (sustain/always): sustain mode is only available if sustain point is off. In sustain mode the loop exits when the note is released.
