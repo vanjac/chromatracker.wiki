@@ -20,8 +20,6 @@ A complete self-contained music file.
 - Name
 - Artist
 - Comments
-- Initial tempo (BPM). Can change during the song.
-- Time signature: Quarter notes per bar. This only affects highlighting rows in the UI and default pattern length.
 
 **Contains:**
 - Instruments
@@ -91,11 +89,9 @@ Envelopes automate parameters of an Instrument, responding to Note On/Off events
 
 ## Track
 
-A channel for playing Events and mixing audio from Notes. Each track has its own set of Patterns for triggering events, and can select pattern one to play at a time. Patterns are numbered 00 - FF.
+A channel for playing Notes. Each track has its own set of Patterns for triggering events, and can select pattern one to play at a time. Patterns are numbered 00 - FF.
 
-During playback the track maintains a set of currently playing Notes. These include at most one note being held, and others that have been released but not ended yet.
-
-Every song has a special Control Track, which contains only Playback Events instead of Note Events.
+During playback the track maintains a set of currently playing Notes. These include at most one note being held, and others that have been released but not ended yet. Note Events operate on the most recent note, even if it was released.
 
 **Contains:**
 - Patterns
@@ -111,11 +107,19 @@ A sequence of Events. One event can play at a time.
 **Contains:**
 - Events
 
-## Note Events
+## Event
 
-Control notes. Events have a time and data, stored in 3 columns: Instrument, Pitch, and Velocity.
+An event performs an action at a time in the pattern. Events have data organized into columns, which fit in 8 characters of text. Events with no data have no effect and are automatically deleted.
 
-Events with no data have no effect and are automatically deleted.
+There are two types of events: Note events and Playback events.
+
+**Properties:**
+- Time (ticks)
+- Data...
+
+## Note Event
+
+Controls a note playing in the track. Note events have 3 columns: Instrument, Pitch, and Velocity.
 
 ### Instrument column
 
@@ -155,18 +159,22 @@ Effect commands (mostly borrowed from Renoise):
 - `B` Backwards
 - `R` Retrigger: from the current point in the sample
 
-## Playback Events
+## Playback Event
 
-Control the playback of the song. Can only go in the Control Track.
+Controls global properties of song playback. When playback starts, the song is scanned upwards for playback events to restore the current state.
 
 Playback Events have two columns: command (5 characters) and value (2 hex digits) with a space in the middle.
 
 Playback commands:
 - `Tempo`: set the tempo (BPM)
-- `Pause`: pause playback for the given length of time (1/16ths of a quarter note). Samples, envelopes, and effects still continue while paused.
-- `Skip`: skip all events in the given length of time (1/16ths of a quarter note)
-- `Start`: sets the start point of a loop. Loops can be nested
-- `Loop`: loop back to the start point for the given number of repetitions
+- `Meter`: set the time signature in quarter notes per bar. This has no effect on playback, only the UI (row highlighting and default pattern length)
+- `Pause`: pause page playback for the given length of time (1/16ths of a quarter note). Samples, envelopes, and effects still continue while paused.
+- `Skip`: skip to the next event in the track, with no time in between
+- `Start`: sets the start point of a loop.
+- `Loop`: loop back to the start point for the given number of repetitions. Start point must be in the same track as the Loop event. Loops can be nested in a track.
+- `Vol`: set the global volume of the song (up to 0x80)
+- `VolUp`: fade in the global volume
+- `VolDn`: fade out the global volume
 
 ## Page
 
