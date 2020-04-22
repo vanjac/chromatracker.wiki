@@ -16,11 +16,6 @@ A Note has Pitch and Velocity parameters which can change over its lifetime. The
 
 A complete self-contained music file.
 
-**Properties:**
-- Name
-- Artist
-- Comments
-
 **Contains:**
 - Instruments
 - Tracks
@@ -186,3 +181,4 @@ Pages are arranged in order to build a song.
 **Properties:**
 - Length (ticks)
 - Pattern numbers for each track.
+- Comment. Appears above the page.
