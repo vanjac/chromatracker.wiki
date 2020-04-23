@@ -123,7 +123,7 @@ Controls a note playing in the track. Note events have 3 columns: Instrument, Pi
 2 characters. Controls the playback of the note. Possible values:
 
 - Instrument ID: start a note with the specified instrument. If a note was previously playing, trigger the NNA. Use default pitch/velocity if either is not specified.
-- (empty): alter the pitch/velocity of a previously playing note, or modify effects. If a pitch is given and no Glide command is used, the Instrument default glide will be applied.
+- (empty): alter the pitch/velocity of a previously playing note, or modify effects. If a pitch is given and no Glide command is used, the Instrument default glide will be applied. If used before any notes, sets up the pitch/velocity/panning for future Replay notes to use.
 - `==`: Note Off. Note can still be controlled by events until a new note starts
 - `//`: Note Cut. Note ends and cannot be resumed.
 - `~~`: Note Fade
