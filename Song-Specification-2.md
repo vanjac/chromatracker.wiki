@@ -31,6 +31,7 @@ Instruments use a set of Samples to generate audio. The samples are ordered in a
 - ID: any two capital letters or digits for identifying the instrument
 - Color
 - New Note Action "NNA" (Cut, Continue, Off, Fade): this is the default action when a Note is interrupted by another note in the track.
+- Random delay (ticks)
 - Volume
     - Volume envelope: default is sustain at full volume and a short release, with Velocity scaling.
     - Global volume: scale applied to volume envelope
@@ -81,9 +82,9 @@ Envelopes automate parameters of an Instrument, responding to Note On/Off events
 
 **Properties:**
 - Points: each point has a time (ticks) and a parameter value, forming a series of line segments on a graph. There is always at least one point at time 0.
-- Sustain time / off: envelope pauses here while note is held
+- Sustain time (ticks) / off: envelope pauses here while note is held
 - Loop on/off: Section of envelope that loops. Must come after sustain point (if enabled)
-    - Start time, end time
+    - Start time, end time (ticks)
     - Loop mode (sustain/always): sustain mode is only available if sustain point is off. In sustain mode the loop exits when the note is released.
 - Velocity scaling on/off: envelope values will scale based on the velocity of the Note (could change over time)
 
