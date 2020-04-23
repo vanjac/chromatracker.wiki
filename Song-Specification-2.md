@@ -176,9 +176,9 @@ Playback commands:
 - `Skip`: skip to the next event in the track, with no time in between
 - `Start`: sets the start point of a loop.
 - `Loop`: loop back to the start point for the given number of repetitions. Start point must be in the same track as the Loop event. Loops can be nested in a track.
-- `Vol`: set the global volume of the song (up to 0x80)
-- `VolUp`: fade in the global volume
-- `VolDn`: fade out the global volume
+- `Vol`: set the master volume of the song (up to 0x80)
+- `VolUp`: fade in the master volume
+- `VolDn`: fade out the master volume
 
 ## Page
 
