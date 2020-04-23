@@ -30,15 +30,20 @@ Instruments use a set of Samples to generate audio. The samples are ordered in a
 **Properties:**
 - ID: any two capital letters or digits for identifying the instrument
 - Color
-- Default pitch, default velocity: used if these values aren't specified for a note
-- Default glide: when a note changes pitch, if no glide effect is used this will be applied by default
 - New Note Action "NNA" (Cut, Continue, Off, Fade): this is the default action when a Note is interrupted by another note in the track.
-- Global volume
-- Volume envelope: default is sustain at full volume and a short release, with Velocity scaling.
-- Panning envelope
-- Pitch Bend envelope, scale factor
-- Pitch pan separation, center pitch
-- Fadeout rate: fadeout starts after note off at the end of the Volume envelope, or after receiving a Note Fade event.
+- Volume
+    - Volume envelope: default is sustain at full volume and a short release, with Velocity scaling.
+    - Global volume: scale applied to volume envelope
+    - Default velocity: use if not specified for a note
+    - Fadeout rate: fadeout starts after note off at the end of the Volume envelope, or after receiving a Note Fade event.
+- Panning
+    - Panning envelope
+    - Default panning / off: use if not specified for a note. If Off, use the previous note's panning in the track.
+    - Pitch pan separation, center pitch
+- Pitch
+    - Pitch Bend envelope, scale factor
+    - Default pitch: use if not specified for a note
+    - Default glide: when a note changes pitch, if no glide effect is used this will be applied by default
 
 **Contains:**
 - Samples (ordered list)
