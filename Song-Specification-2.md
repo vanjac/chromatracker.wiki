@@ -35,14 +35,17 @@ Instruments use a set of Samples to generate audio. The samples are ordered in a
     - Volume envelope: default is sustain at full volume and a short release, with Velocity scaling.
     - Global volume: scale applied to volume envelope
     - Default velocity: use if not specified for a note
+    - Random variation
     - Fadeout rate: fadeout starts after note off at the end of the Volume envelope, or after receiving a Note Fade event.
 - Panning
     - Panning envelope
     - Default panning / off: use if not specified for a note. If Off, use the previous note's panning in the track.
+    - Random variation
     - Pitch pan separation, center pitch
 - Pitch
     - Pitch Bend envelope, scale factor
     - Default pitch: use if not specified for a note
+    - Random variation
     - Default glide: when a note changes pitch, if no glide effect is used this will be applied by default
 
 **Contains:**
