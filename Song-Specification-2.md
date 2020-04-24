@@ -31,12 +31,12 @@ Instruments use a set of Samples to generate audio. The samples are ordered in a
 - ID: any two capital letters or digits for identifying the instrument
 - Color
 - New Note Action "NNA" (Cut, Continue, Off, Fade): this is the default action when a Note is interrupted by another note in the track.
-- Random delay (ticks)
+- Random delay (ticks): applies to Note On/Off, but not Cut/Fade/change
 - Volume
     - Volume envelope: default is sustain at full volume and a short release, with Velocity scaling.
     - Global volume: scale applied to volume envelope
     - Default velocity: use if not specified for a note
-    - Random variation
+    - Random variation: a random variation value is chosen when the note starts and persists throughout the note (with changes, etc.)
     - Fadeout rate: fadeout starts after note off at the end of the Volume envelope, or after receiving a Note Fade event.
 - Panning
     - Panning envelope
