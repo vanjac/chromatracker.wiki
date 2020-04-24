@@ -171,7 +171,7 @@ Controls global properties of song playback. When playback starts, the song is s
 Playback Events have two columns: command (5 characters) and value (2 hex digits) with a space in the middle.
 
 Playback commands:
-- `Tempo`: set the tempo (BPM)
+- `Tempo`: set the tempo (BPM). Default is 125.
 - `Meter`: set the time signature in quarter notes per bar. This has no effect on playback, only the UI (row highlighting and default pattern length)
 - `Pause`: pause page playback for the given length of time (1/16ths of a quarter note). Samples, envelopes, and effects still continue while paused.
 - `Skip`: skip to the next event in the track, with no time in between
