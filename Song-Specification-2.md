@@ -35,19 +35,19 @@ Instruments use a set of Samples to generate audio. The samples are ordered in a
 - Volume
     - Volume envelope: default is sustain at full volume and a short release, with Velocity scaling.
     - Global volume: scale applied to volume envelope
-    - Default velocity: use if not specified for a note
+    - Default velocity (hex): use if not specified for a note
     - Random variation: a random variation value is chosen when the note starts and persists throughout the note (with changes, etc.)
     - Fadeout rate: fadeout starts after note off at the end of the Volume envelope, or after receiving a Note Fade event.
 - Panning
     - Panning envelope
-    - Default panning / off: use if not specified for a note. If Off, use the previous note's panning in the track.
+    - Default panning (hex) / off: use if not specified for a note. If Off, use the previous note's panning in the track.
     - Random variation
     - Pitch pan separation, center pitch
 - Pitch
     - Pitch Bend envelope, scale factor
     - Default pitch: use if not specified for a note
     - Random variation
-    - Default glide: when a note changes pitch, if no glide effect is used this will be applied by default
+    - Default glide (hex): when a note changes pitch, if no glide effect is used this will be applied by default
 
 **Contains:**
 - Samples (ordered list)
@@ -90,7 +90,7 @@ Envelopes automate parameters of an Instrument, responding to Note On/Off events
 
 ## Track
 
-A channel for playing Notes. Each track has its own set of Patterns for triggering events, and can select pattern one to play at a time. Patterns are numbered 00 - FF.
+A channel for playing Notes. Each track has its own set of Patterns for triggering events, and can select pattern one to play at a time. Patterns are numbered `00` - `FF`.
 
 During playback the track maintains a set of currently playing Notes. These include at most one note being held, and others that have been released but not ended yet. Note Events operate on the most recent note, even if it was released.
 
@@ -152,9 +152,9 @@ Effect commands (mostly borrowed from Renoise):
 - `U` Slide pitch up: TODO what units?
 - `D` Slide pitch down
 - `G` Glide to note
-- `F` Fine-tune: offset the pitch of the current note in 1/64ths of a semitone. If a Glide is in progress, offset the target pitch instead. 0x80 is no change, 0x40 is semitone down,  0xC0 is semitone up.
+- `F` Fine-tune: offset the pitch of the current note in 1/64ths of a semitone. If a Glide is in progress, offset the target pitch instead. `40` is no change, `00` is semitone down, `80` is semitone up.
 - `V` Vibrato
-- `I` Fade velocity in: given in velocity units per 1/8th of a quarter note (can be greater than 0x80)
+- `I` Fade velocity in: given in velocity units per 1/8th of a quarter note (can be greater than `80`)
 - `O` Fade velocity out
 - `T` Tremolo
 - `P` Set panning. `00` = full left, `40` = center, `80` = full right
@@ -177,7 +177,7 @@ Playback commands:
 - `Skip`: skip to the next event in the track, with no time in between
 - `Start`: sets the start point of a loop.
 - `Loop`: loop back to the start point for the given number of repetitions. Start point must be in the same track as the Loop event. Loops can be nested in a track.
-- `Vol`: set the master volume of the song (up to 0x80)
+- `Vol`: set the master volume of the song (up to `80`)
 - `VolUp`: fade in the master volume
 - `VolDn`: fade out the master volume
 
