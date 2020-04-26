@@ -149,12 +149,12 @@ Both the pitch and velocity columns can contain Effect commands instead of their
 Effects continue until the next event.
 
 Effect commands (mostly borrowed from Renoise):
-- `U` Slide pitch up: TODO what units?
+- `U` Slide pitch up: in semitones per quarter note (TODO: logarithmic scaling?)
 - `D` Slide pitch down
 - `G` Glide to note
 - `F` Fine-tune: offset the pitch of the current note in 1/64ths of a semitone. If a Glide is in progress, offset the target pitch instead. `40` is no change, `00` is semitone down, `80` is semitone up.
 - `V` Vibrato
-- `I` Fade velocity in: given in velocity units per 1/8th of a quarter note (can be greater than `80`)
+- `I` Fade velocity in: given in velocity units per 1/8 of a quarter note (can be greater than `80`)
 - `O` Fade velocity out
 - `T` Tremolo
 - `P` Set panning. `00` = full left, `40` = center, `80` = full right
