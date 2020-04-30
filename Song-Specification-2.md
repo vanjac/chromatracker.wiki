@@ -32,6 +32,7 @@ Instruments use a set of Samples to generate audio. The samples are ordered in a
 - Color
 - New Note Action "NNA" (Cut, Continue, Off, Fade): this is the default action when a Note is interrupted by another note in the track.
 - Random delay (ticks): applies to Note On/Off, but not Cut/Fade/change
+- Unison: number of instances of the same note to play in unison (different Random values for each). Can be used for chorus-like effects.
 - Volume
     - Volume envelope: default is sustain at full volume and a short release, with Velocity scaling.
     - Global volume: scale applied to volume envelope
