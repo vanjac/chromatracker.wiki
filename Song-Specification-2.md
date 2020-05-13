@@ -160,7 +160,7 @@ Effect commands (mostly borrowed from Renoise):
 - `G` Glide to note: same units as pitch slide. If no note is given and a glide was in progress, change the rate of the glide.
 - `F` Fine-tune: offset the pitch of the current note in 1/64ths of a semitone. If the event also has a Glide, offset the target pitch instead. `40` is no change, `00` is semitone down, `80` is semitone up.
 - `V` Vibrato
-- `I` Fade velocity in: given in velocity units per 1/8 of a quarter note (can be greater than `80`)
+- `I` Fade velocity in: see below for units
 - `O` Fade velocity out
 - `T` Tremolo
 - `P` Set panning. `00` = full left, `40` = center, `80` = full right
@@ -178,6 +178,12 @@ For a hex value `EM`, the rate value in semitones per quarter note is:
 
 `2 ^ (E - 4) * (1 + (M / 16))`
 
+### Velocity slide units
+
+Velocity slide units use the same floating point system as pitch slides. The velocity slide rate is measured in velocity units per quarter note, where 128 units is max velocity. The exponent bias is 1.
+
+`2 ^ (E - 1) * (1 + (M / 16))`
+
 ## Playback Event
 
 Controls global properties of song playback. When playback starts, the song is scanned upwards for playback events to restore the current state.
@@ -192,7 +198,7 @@ Playback commands:
 - `Start`: sets the start point of a loop.
 - `Loop`: loop back to the start point for the given number of repetitions. Start point must be in the same track as the Loop event. Loops can be nested in a track.
 - `Vol`: set the master volume of the song (up to `80`)
-- `VolUp`: fade in the master volume
+- `VolUp`: fade in the master volume, same units as velocity slide
 - `VolDn`: fade out the master volume
 
 ## Page
