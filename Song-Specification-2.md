@@ -150,7 +150,7 @@ Both the pitch and velocity columns can contain Effect commands instead of their
 Effects continue until the next event.
 
 Effect commands (mostly borrowed from Renoise):
-- `U` Slide pitch up: in semitones per quarter note (TODO: logarithmic scaling?)
+- `U` Slide pitch up: see below for units
 - `D` Slide pitch down
 - `G` Glide to note
 - `F` Fine-tune: offset the pitch of the current note in 1/64ths of a semitone. If a Glide is in progress, offset the target pitch instead. `40` is no change, `00` is semitone down, `80` is semitone up.
@@ -159,11 +159,19 @@ Effect commands (mostly borrowed from Renoise):
 - `O` Fade velocity out
 - `T` Tremolo
 - `P` Set panning. `00` = full left, `40` = center, `80` = full right
-- `L` Panning slide left
+- `L` Panning slide left: same units as velocity slide
 - `R` Panning slide right
 - `N` Auto pan
 - `S` Sample offset/slice
 - `B` Backwards: `00` play forwards, any other value play backwards. Play from current point, or from end if Note On event.
+
+### Pitch slide units
+
+Pitch slide values have an exponential factor (first digit) and a linear factor (second digit). They can be interpreted as a floating point number with a 4-bit exponent and 4-bit mantissa. The value of the float is a slide rate, in semitones per quarter note. The exponent has a bias of 4, and the mantissa has an implicit 1.
+
+For a hex value `EM`, the rate value in semitones per quarter note is:
+
+`2 ^ (E - 4) * (1 + (M / 16))`
 
 ## Playback Event
 
