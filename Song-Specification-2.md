@@ -133,10 +133,11 @@ Controls a note playing in the track. Note events have 3 columns: Instrument, Pi
 
 - Instrument ID: start a note with the specified instrument. If a note was previously playing, trigger the NNA. Use default pitch/velocity if either is not specified.
 - (empty): alter the pitch/velocity of a previously playing note, or modify effects. If a pitch is given and no Glide command is used, the Instrument default glide will be applied. If used before any notes, sets up the pitch/velocity/panning for future Replay notes to use.
+- `xx`: equivalent to empty, used for events that cancel effects but are otherwise empty.
 - `==`: Note Off. Note can still be controlled by events until a new note starts
 - `//`: Note Cut. Note ends and cannot be resumed.
 - `~~`: Note Fade
-- `••`: Replay. Start a note using the same instrument and pitch/velocity/panning of the previous note, unless specified.
+- `**`: Replay. Start a note using the same instrument and pitch/velocity/panning of the previous note, unless specified.
 - `<<`: Apply these pitch/velocity/effects to the track to the left. Appends to the event at this time if there is one. If two combined events both contain pitches and one contains a Glide effect, the Glide effect will use its own pitch as the target and the other pitch will be set as the current.
 
 ### Pitch column
