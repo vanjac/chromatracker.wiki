@@ -29,6 +29,7 @@ Instruments use a set of Samples to generate audio. The samples are ordered in a
 
 **Properties:**
 - ID: any two capital letters or digits for identifying the instrument
+- Name
 - Color
 - New Note Action "NNA" (Cut, Continue, Off, Fade): this is the default action when a Note is interrupted by another note in the track.
 - Random delay (ticks): applies to Note On/Off, but not Cut/Fade/change
@@ -94,6 +95,9 @@ Envelopes automate parameters of an Instrument, responding to Note On/Off events
 A channel for playing Notes. Each track has its own set of 256 Patterns for triggering events, and can select pattern one to play at a time. Patterns can be assigned to any number `00` - `FF`.
 
 During playback the track maintains a set of currently playing Notes. These include at most one note being held, and others that have been released but not ended yet. Note Events operate on the most recent note, even if it was released.
+
+**Properties:**
+- Name
 
 **Contains:**
 - Patterns
