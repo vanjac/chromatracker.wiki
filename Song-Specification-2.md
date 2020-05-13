@@ -40,7 +40,7 @@ Instruments use a set of Samples to generate audio. The samples are ordered in a
     - Random variation: a random variation value is chosen when the note starts and persists throughout the note (with changes, etc.)
     - Fadeout rate: fadeout starts after note off at the end of the Volume envelope, or after receiving a Note Fade event.
 - Panning
-    - Panning envelope
+    - Panning envelope. Panning values applied to a note will offset the zero (center) point and stretch the envelope values on either side, so the min/max positions are fixed in place.
     - Default panning (hex) / off: use if not specified for a note. If Off, use the previous note's panning in the track.
     - Random variation
     - Pitch pan separation, center pitch
