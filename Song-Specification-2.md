@@ -152,8 +152,8 @@ Effects continue until the next event.
 Effect commands (mostly borrowed from Renoise):
 - `U` Slide pitch up: see below for units
 - `D` Slide pitch down
-- `G` Glide to note
-- `F` Fine-tune: offset the pitch of the current note in 1/64ths of a semitone. If a Glide is in progress, offset the target pitch instead. `40` is no change, `00` is semitone down, `80` is semitone up.
+- `G` Glide to note: same units as pitch slide. If no note is given and a glide was in progress, change the rate of the glide.
+- `F` Fine-tune: offset the pitch of the current note in 1/64ths of a semitone. If the event also has a Glide, offset the target pitch instead. `40` is no change, `00` is semitone down, `80` is semitone up.
 - `V` Vibrato
 - `I` Fade velocity in: given in velocity units per 1/8 of a quarter note (can be greater than `80`)
 - `O` Fade velocity out
