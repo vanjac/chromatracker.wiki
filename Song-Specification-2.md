@@ -91,7 +91,7 @@ Envelopes automate parameters of an Instrument, responding to Note On/Off events
 
 ## Track
 
-A channel for playing Notes. Each track has its own set of Patterns for triggering events, and can select pattern one to play at a time. Patterns are numbered `00` - `FF`.
+A channel for playing Notes. Each track has its own set of 256 Patterns for triggering events, and can select pattern one to play at a time. Patterns can be assigned to any number `00` - `FF`.
 
 During playback the track maintains a set of currently playing Notes. These include at most one note being held, and others that have been released but not ended yet. Note Events operate on the most recent note, even if it was released.
 
