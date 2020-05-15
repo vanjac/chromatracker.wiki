@@ -187,7 +187,7 @@ Velocity slide units use the same floating point system as pitch slides. The vel
 
 Controls global properties of song playback. When playback starts, the song is scanned upwards for playback events to restore the current state.
 
-Playback Events have two columns: command (5 characters) and value (2 hex digits) with a space in the middle.
+Playback Events have two columns: command (5 characters) and value (2 or 3 hex digits).
 
 Playback commands:
 - `Tempo`: set the tempo (BPM). Default is 125.
@@ -197,8 +197,7 @@ Playback commands:
 - `Start`: sets the start point of a loop.
 - `Loop`: loop back to the start point for the given number of repetitions. Start point must be in the same track as the Loop event. Loops can be nested in a track.
 - `Vol`: set the master volume of the song (up to `80`)
-- `VolUp`: fade in the master volume, same units as velocity slide
-- `VolDn`: fade out the master volume
+    - Value can also be an `I` / `O` effect to fade master volume with same units as velocity slide
 
 ## Page
 
