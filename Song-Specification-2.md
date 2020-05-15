@@ -62,8 +62,6 @@ All waveforms are 32-bit float, can be mono or stereo. Sample amplitude/panning 
 
 **Properties:**
 - C-5 frequency: sample playback frequency for C-5. Editor has controls to transpose this value by semitones.
-- Fixed volume on/off: whether volume should be constant or change with envelope
-- Fixed pitch on/off: whether pitch should be constant or change with note pitch / envelope
 - Interpolation mode (None, Linear, etc...)
 - Playback mode (Normal, Loop, Sustain Loop): Normal plays through once. Loop plays and loops forever. Sustain Loop plays and loops until note off, then completes the sample.
 - Loop (if enabled):
@@ -74,9 +72,10 @@ All waveforms are 32-bit float, can be mono or stereo. Sample amplitude/panning 
 
 **Instrument properties** for each sample:
 - Key range start/end: the sample will only play for pitches inside this range. This is used to build key maps of different samples in the instrument. Ranges can overlap for samples to mix with each other based on modulation mode.
+- Fixed volume on/off: whether volume should be constant or change with envelope
+- Fixed pitch on/off: whether pitch should be constant or change with note pitch / envelope
 - Modulation mode (None, FM, Ring): controls how the sample combines with the previous samples in the chain. With None the sample mixes with the previous samples. With FM the previous samples modulate the frequency of the sample. With Ring the previous samples modulate the amplitude of the sample.
     - For FM or Ring: Modulation amount
-    - For FM: Feedback (sample modulates its own frequency)
 
 ## Envelope
 
