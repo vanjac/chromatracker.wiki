@@ -61,7 +61,8 @@ A single audio waveform used to generate sound for an Instrument. Can respond to
 All waveforms are 32-bit float, can be mono or stereo. Sample amplitude/panning is controlled by the values of the waveform itself.
 
 **Properties:**
-- C-5 frequency: sample playback frequency for C-5. Editor has controls to transpose this value by semitones.
+- Frequency: sample playback frequency (for C-5 by default)
+- Transpose: in semitones
 - Interpolation mode (None, Linear, etc...)
 - Playback mode (Normal, Loop, Sustain Loop): Normal plays through once. Loop plays and loops forever. Sustain Loop plays and loops until note off, then completes the sample.
 - Loop (if enabled):
