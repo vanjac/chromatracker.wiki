@@ -195,7 +195,7 @@ Playback commands:
 - `Pause`: pause page playback for the given length of time (1/16ths of a quarter note). Samples, envelopes, and effects still continue while paused.
 - `Skip`: skip to the next event in the track, with no time in between
 - `Start`: sets the start point of a loop.
-- `Loop`: loop back to the start point for the given number of repetitions. Start point must be in the same track as the Loop event. Loops can be nested in a track.
+- `Loop`: loop back to the last start point for the given number of repetitions. Start point must be in the same track as the Loop event. Loops can be nested as long as they are on different tracks.
 - `Vol`: set the master volume of the song (up to `80`)
     - Value can also be an `I` / `O` effect to fade master volume with same units as velocity slide
 
