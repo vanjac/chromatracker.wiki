@@ -98,6 +98,7 @@ During playback the track maintains a set of currently playing Notes. These incl
 
 **Properties:**
 - Name
+- Mute
 
 **Contains:**
 - Patterns
