@@ -160,14 +160,14 @@ Effect commands (mostly borrowed from Renoise):
 - `D` Slide pitch down
 - `G` Glide to note: same units as pitch slide. If no note is given and a glide was in progress, change the rate of the glide.
 - `F` Fine-tune: offset the pitch of the current note in 1/64ths of a semitone. If the event also has a Glide, offset the target pitch instead. `40` is no change, `00` is semitone down, `80` is semitone up.
-- `V` Vibrato
+- `V` Vibrato: first digit is speed (TODO units?), second digit is depth in 1/8ths of a semitone above/below the note
 - `I` Fade velocity in: see below for units
 - `O` Fade velocity out
-- `T` Tremolo
+- `T` Tremolo: TODO units?
 - `P` Set panning. `00` = full left, `40` = center, `80` = full right
 - `L` Panning slide left: same units as velocity slide
 - `R` Panning slide right
-- `N` Auto pan
+- `N` Auto pan: same units as tremolo
 - `S` Sample offset/slice
 - `B` Backwards: `00` play forwards, any other value play backwards. Play from current point, or from end if Note On event.
 
