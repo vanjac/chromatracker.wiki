@@ -189,15 +189,13 @@ Velocity slide units use the same floating point system as pitch slides. The vel
 
 Controls global properties of song playback. When playback starts, the song is scanned upwards for playback events to restore the current state.
 
-Playback Events have two columns: command (5 characters) and value (2 or 3 hex digits).
+Playback Events use the pitch column for the command name (3 chars) and the velocity column for the value (2 or 3 hex digits). The instrument column is always `##`.
 
 Playback commands:
-- `Tempo`: set the tempo (BPM). Default is 125.
-- `Meter`: set the time signature in quarter notes per bar. This has no effect on playback, only the UI (row highlighting and default pattern length)
-- `Pause`: pause page playback for the given length of time (1/16ths of a quarter note). Samples, envelopes, and effects still continue while paused.
-- `Skip`: skip to the next event in the track, with no time in between
-- `Start`: sets the start point of a loop.
-- `Loop`: loop back to the last start point for the given number of repetitions. Start point must be in the same track as the Loop event. Loops can be nested as long as they are on different tracks.
+- `Tmp`: set the tempo (BPM). Default is 125.
+- `Pau`: pause page playback for the given length of time (1/16ths of a quarter note). Samples, envelopes, and effects still continue while paused.
+- `Jmp`: skip to the next event in the track, with no time in between
+- `Rep`: if value is zero or empty, does nothing. If value is given, loop back to the last Rep event in the track for the given number of repetitions. Loops can be nested as long as they are on different tracks.
 - `Vol`: set the master volume of the song (up to `80`)
     - Value can also be an `I` / `O` effect to fade master volume with same units as velocity slide
 
@@ -211,3 +209,4 @@ Pages are arranged in order to build a song.
 - Length (ticks)
 - Pattern numbers for each track.
 - Comment. Appears above the page.
+- Meter: time signature in quarter notes per bar, for highlighting bar lines.
