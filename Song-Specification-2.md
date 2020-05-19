@@ -160,10 +160,10 @@ Effect commands (mostly borrowed from Renoise):
 - `D` Slide pitch down
 - `G` Glide to note: same units as pitch slide. If no note is given and a glide was in progress, change the rate of the glide.
 - `F` Fine-tune: offset the pitch of the current note in 1/64ths of a semitone. If the event also has a Glide, offset the target pitch instead. `40` is no change, `00` is semitone down, `80` is semitone up.
-- `V` Vibrato: first digit is speed (TODO units?), second digit is depth in 1/8ths of a semitone above/below the note
+- `V` Vibrato: first digit is speed (see below for units), second digit is depth in 1/8ths of a semitone above/below the note
 - `I` Fade velocity in: see below for units
 - `O` Fade velocity out
-- `T` Tremolo: TODO units?
+- `T` Tremolo: first digit is speed (see below for units), second digit is depth (TODO units?)
 - `P` Set panning. `00` = full left, `40` = center, `80` = full right
 - `L` Panning slide left: same units as velocity slide
 - `R` Panning slide right
@@ -184,6 +184,10 @@ For a hex value `EM`, the rate value in semitones per quarter note is:
 Velocity slide units use the same floating point system as pitch slides. The velocity slide rate is measured in velocity units per quarter note, where 128 units is max velocity. The exponent bias is 1.
 
 `2 ^ (E - 1) * (1 + (M / 16))`
+
+### Vibrato/Tremolo speed units
+
+Vibrato/tremolo waveforms are 192*3 = 576 points long. The speed value of vibrato/tremolo specifies how many points to advance per tick.
 
 ## Playback Event
 
