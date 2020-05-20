@@ -154,23 +154,24 @@ Controls a note playing in the track. Note events have 3 columns: Instrument, Pi
 
 Both the pitch and velocity columns can contain Effect commands instead of their usual values. Effects have a letter specifying the command type, and two hex digits specifying the value.
 
-Effects continue until the next event.
+Effects can be categorized as Instant or Continuous. Continuous effects last until the next event.
 
-Effect commands (mostly borrowed from Renoise):
-- `U` Slide pitch up: see below for units
-- `D` Slide pitch down
-- `G` Glide to note: same units as pitch slide. If no note is given and a glide was in progress, change the rate of the glide.
-- `F` Fine-tune: offset the pitch of the current note in 1/64ths of a semitone. If the event also has a Glide, offset the target pitch instead. `40` is no change, `00` is semitone down, `80` is semitone up.
-- `V` Vibrato: first digit is speed (see below for units), second digit is depth in 1/8ths of a semitone above/below the note
-- `I` Fade velocity in: see below for units
-- `O` Fade velocity out
-- `T` Tremolo: first digit is speed (see below for units), second digit is depth (TODO units?)
-- `P` Set panning. `00` = full left, `40` = center, `80` = full right
-- `L` Panning slide left: same units as velocity slide
-- `R` Panning slide right
-- `N` Auto pan: same units as tremolo
-- `S` Sample offset/slice
-- `B` Backwards: `00` play forwards, any other value play backwards. Play from current point, or from end if Note On event.
+|   | Type       |Description|
+|--:|------------|-----------|
+|`U`| Continuous | Slide pitch up: see below for units
+|`D`| Continuous | Slide pitch down
+|`G`| Continuous | Glide to note: same units as pitch slide. If no note is given and a glide was in progress, change the rate of the glide.
+|`F`| Instant    | Fine-tune: offset the pitch of the current note in 1/64ths of a semitone. If the event also has a Glide, offset the target pitch instead. `40` is no change, `00` is semitone down, `80` is semitone up.
+|`V`| Continuous | Vibrato: first digit is speed (see below for units), second digit is depth in 1/8ths of a semitone above/below the note
+|`I`| Continuous | Fade velocity in: see below for units
+|`O`| Continuous | Fade velocity out
+|`T`| Continuous | Tremolo: first digit is speed (see below for units), second digit is depth (TODO units?)
+|`P`| Instant    | Set panning. `00` = full left, `40` = center, `80` = full right
+|`L`| Continuous | Panning slide left: same units as velocity slide
+|`R`| Continuous | Panning slide right
+|`N`| Continuous | Auto pan: same units as tremolo
+|`S`| Instant    | Sample offset/slice
+|`B`| Instant    | Backwards: `00` play forwards, any other value play backwards. Play from current point, or from end if Note On event.
 
 ### Pitch slide units
 
