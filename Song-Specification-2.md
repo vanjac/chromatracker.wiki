@@ -52,7 +52,7 @@ Instruments use a set of Samples to generate audio.
     - Default glide (hex): when a note changes pitch, if no glide effect is used this will be applied by default
 
 **Contains:**
-- Samples (ordered list)
+- Samples
 
 ## Sample
 
