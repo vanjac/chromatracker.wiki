@@ -154,7 +154,7 @@ Controls a note playing in the track. Note events have 3 columns: Instrument, Pi
 
 Both the pitch and velocity columns can contain Effect commands instead of their usual values. Effects have a letter specifying the command type, and two hex digits specifying the value.
 
-Effects can be categorized as Instant or Continuous. Continuous effects last until the next event.
+Effects can be categorized as Instant, Parameter, or Continuous. Instant effects take an instant action. Parameter effects change a property of the note. Continuous effects last until the next event.
 
 |   | Type       |Description|
 |--:|------------|-----------|
@@ -166,12 +166,12 @@ Effects can be categorized as Instant or Continuous. Continuous effects last unt
 |`I`| Continuous | Fade velocity in: see below for units
 |`O`| Continuous | Fade velocity out
 |`T`| Continuous | Tremolo: first digit is speed (see below for units), second digit is depth (TODO units?)
-|`P`| Instant    | Set panning. `00` = full left, `40` = center, `80` = full right
+|`P`| Parameter  | Set panning. `00` = full left, `40` = center, `80` = full right
 |`L`| Continuous | Panning slide left: same units as velocity slide
 |`R`| Continuous | Panning slide right
 |`N`| Continuous | Auto pan: same units as tremolo
 |`S`| Instant    | Sample offset/slice
-|`B`| Instant    | Backwards: `00` play forwards, any other value play backwards. Play from current point, or from end if Note On event.
+|`B`| Parameter  | Backwards: `00` play forwards, any other value play backwards. Play from current point, or from end if Note On event.
 
 ### Pitch slide units
 
@@ -197,13 +197,14 @@ Controls global properties of song playback. When playback starts, the song is s
 
 Playback Events use the pitch column for the command name (3 chars) and the velocity column for the value (2 or 3 hex digits). The instrument column is always `##`.
 
-Playback commands:
-- `Tmp`: set the tempo (BPM). Default is 125.
-- `Pau`: pause page playback for the given length of time (1/16ths of a quarter note). Samples, envelopes, and effects still continue while paused.
-- `Jmp`: skip to the next event in the track, with no time in between
-- `Rep`: if value is zero or empty, does nothing. If value is given, loop back to the last Rep event in the track for the given number of repetitions. Loops can be nested as long as they are on different tracks.
-- `Vol`: set the master volume of the song (up to `80`)
-    - Value can also be an `I` / `O` effect to fade master volume with same units as velocity slide
+|     | Type       |Description|
+|----:|------------|-----------|
+|`Tmp`| Parameter  | Set the tempo (BPM). Default is 125.
+|`Pau`| Instant    | Pause page playback for the given length of time (1/16ths of a quarter note). Samples, envelopes, and effects still continue while paused.
+|`Jmp`| Instant    | Skip to the next event in the track, with no time in between
+|`Rep`| Instant    | If value is zero or empty, does nothing. If value is given, loop back to the last Rep event in the track for the given number of repetitions. Loops can be nested as long as they are on different tracks.
+|`Vol`| Parameter  | Set the master volume of the song (up to `80`)
+|`Vol`| Continuous | Value can also be an `I` / `O` effect to fade master volume with same units as velocity slide
 
 ## Page
 
