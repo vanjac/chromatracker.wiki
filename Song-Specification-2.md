@@ -68,7 +68,7 @@ All waveforms are 32-bit float, can be mono or stereo. Sample amplitude/panning 
     - Loop type (Forward, Ping-pong)
     - Start location, End location
     - Auto cross fade: fade at the loop point to mask cuts
-- Slice points: a set of numbered starting locations in the audio, controlled by Slice effects.
+- Slice points: a set of starting locations in the audio, controlled by Slice effects. Slices are numbered starting at 1 (0 is the start of the sample).
 
 **Instrument properties** for each sample:
 - Volume
@@ -169,7 +169,7 @@ Effects can be categorized as Instant, Parameter, or Continuous. Instant effects
 |`L`| Continuous | Panning slide left: same units as velocity slide
 |`R`| Continuous | Panning slide right
 |`N`| Continuous | Auto pan: same units as tremolo
-|`S`| Instant    | Sample offset/slice
+|`S`| Instant    | Sample offset/slice. If 0, restart sample. If > number of slices, jump to the fraction of the sample's length out of 256.
 |`B`| Parameter  | Backwards: `00` play forwards, any other value play backwards. Play from current point, or from end if Note On event.
 
 ### Pitch slide units
