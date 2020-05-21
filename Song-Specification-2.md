@@ -25,7 +25,7 @@ A complete self-contained music file.
 
 Generates audio for Notes. Each note behaves independently as a separate instance of the instrument.
 
-Instruments use a set of Samples to generate audio. The samples are ordered in a list, each sample builds on the previous based on its modulation settings.
+Instruments use a set of Samples to generate audio.
 
 **Properties:**
 - ID: any two capital letters or digits for identifying the instrument
@@ -52,7 +52,7 @@ Instruments use a set of Samples to generate audio. The samples are ordered in a
     - Default glide (hex): when a note changes pitch, if no glide effect is used this will be applied by default
 
 **Contains:**
-- Samples (ordered list)
+- Samples
 
 ## Sample
 
@@ -62,7 +62,6 @@ All waveforms are 32-bit float, can be mono or stereo. Sample amplitude/panning 
 
 **Properties:**
 - Frequency: sample playback frequency (for C-5 by default)
-- Transpose: in semitones
 - Interpolation mode (None, Linear, etc...)
 - Playback mode (Normal, Loop, Sustain Loop): Normal plays through once. Loop plays and loops forever. Sustain Loop plays and loops until note off, then completes the sample.
 - Loop (if enabled):
@@ -72,11 +71,11 @@ All waveforms are 32-bit float, can be mono or stereo. Sample amplitude/panning 
 - Slice points: a set of numbered starting locations in the audio, controlled by Slice effects.
 
 **Instrument properties** for each sample:
-- Key range start/end: the sample will only play for pitches inside this range. This is used to build key maps of different samples in the instrument. Ranges can overlap for samples to mix with each other based on modulation mode.
+- Volume
+- Transpose: in semitones
+- Key range start/end: the sample will only play for pitches inside this range. This is used to build key maps of different samples in the instrument. Ranges can overlap for samples to mix with each other.
 - Fixed volume on/off: whether volume should be constant or change with envelope
 - Fixed pitch on/off: whether pitch should be constant or change with note pitch / envelope
-- Modulation mode (None, FM, Ring): controls how the sample combines with the previous samples in the chain. With None the sample mixes with the previous samples. With FM the previous samples modulate the frequency of the sample. With Ring the previous samples modulate the amplitude of the sample.
-    - For FM or Ring: Modulation amount
 
 ## Envelope
 
