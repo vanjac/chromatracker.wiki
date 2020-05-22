@@ -131,15 +131,15 @@ Controls a note playing in the track. Note events have 3 columns: Instrument, Pi
 
 2 characters. Controls the playback of the note. Possible values:
 
-- Instrument ID: start a note with the specified instrument. If a note was previously playing, trigger the NNA. Use default pitch/velocity if either is not specified.
-- (empty): alter the pitch/velocity of a previously playing note, or modify effects. If a pitch is given and no Glide command is used, the Instrument default glide will be applied. If used before any notes, sets up the pitch/velocity/panning for future Replay notes to use.
-- `xx`: equivalent to empty, used for events that cancel effects but are otherwise empty.
+- Instrument ID: Note On. Start a note with the specified instrument. If a note was previously playing, trigger the NNA. Use default pitch/velocity if either is not specified.
+- (empty): Note change. Alter the pitch/velocity of a previously playing note, or modify effects. If a pitch is given and no Glide command is used, the Instrument default glide will be applied. If used before any notes, sets up the pitch/velocity/panning for future Replay notes to use.
+- `xx`: Note change, equivalent to empty, used for events that cancel effects but are otherwise empty.
 - `==`: Note Off. Note can still be controlled by events until a new note starts
 - `//`: Note Cut. Note ends and cannot be resumed.
 - `~~`: Note Fade
 - `++`: Replay. Start a note using the same instrument and pitch/velocity/panning of the previous note, unless specified.
-- `<<`: Apply these pitch/velocity/effects to the track to the left. Appends to the event at this time if there is one. If two combined events both contain pitches and one contains a Glide effect, the Glide effect will use its own pitch as the target and the other pitch will be set as the current.
-- `##`: Playback event, see below
+- `<<`: Apply these pitch/velocity/effects to the track to the left. Appends to the event at this time if there is one.
+- `##`: see [Playback Event](#playback-event) below
 
 ### Pitch column
 
@@ -157,14 +157,14 @@ Effects can be categorized as Instant, Parameter, or Continuous. Instant effects
 
 |   | Type       |Description|
 |--:|------------|-----------|
-|`U`| Continuous | Slide pitch up: see below for units
+|`U`| Continuous | Slide pitch up: see [Pitch slide units](#pitch-slide-units) below
 |`D`| Continuous | Slide pitch down
-|`G`| Continuous | Glide to note: same units as pitch slide. If no note is given and a glide was in progress, change the rate of the glide.
+|`G`| Continuous | Glide to pitch: same units as pitch slide. See [Glide rules](#glide-rules) below for the complex behavior of this effect.
 |`F`| Instant    | Fine-tune: offset the pitch of the current note in 1/64ths of a semitone. If the event also has a Glide, offset the target pitch instead. `40` is no change, `00` is semitone down, `80` is semitone up.
-|`V`| Continuous | Vibrato: first digit is speed (see below for units), second digit is depth in 1/8ths of a semitone above/below the note
-|`I`| Continuous | Fade velocity in: see below for units
+|`V`| Continuous | Vibrato: first digit is speed (see [speed units](#vibratotremolo-speed-units) below), second digit is depth in 1/8ths of a semitone above/below the note
+|`I`| Continuous | Fade velocity in: see [Velocity slide units](#velocity-slide-units) below
 |`O`| Continuous | Fade velocity out
-|`T`| Continuous | Tremolo: first digit is speed (see below for units), second digit is depth (TODO units?)
+|`T`| Continuous | Tremolo: first digit is speed (see [speed units](#vibratotremolo-speed-units) below), second digit is depth (TODO units?)
 |`P`| Parameter  | Set panning. `00` = full left, `40` = center, `80` = full right
 |`L`| Continuous | Panning slide left: same units as velocity slide
 |`R`| Continuous | Panning slide right
@@ -189,6 +189,14 @@ Velocity slide units use the same floating point system as pitch slides. The vel
 ### Vibrato/Tremolo speed units
 
 Vibrato/tremolo waveforms are 192*3 = 576 points long. The speed value of vibrato/tremolo specifies how many points to advance per tick.
+
+### Glide rules
+
+The glide effect uses the event pitch as a parameter specifying the target pitch of the glide. When used in this way, the pitch column doesn't set the note pitch. If Glide is used in a combined (appended) event, this pitch must be in the same event as the glide effect, which means the glide must be in the velocity column to use a pitch parameter.
+
+If no pitch is given and a glide was in progress, change the rate of the glide. A pitch slide or a note pitch without a glide will reset the glide target pitch, so following glides will do nothing until a pitch is specified.
+
+If glide is used in a Note On event (instrument is specified), the glide starts from instrument default pitch. If used with Replay, glide starts from previous pitch.
 
 ## Playback Event
 
