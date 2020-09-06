@@ -129,7 +129,8 @@ Pages are arranged in order to build a song.
 
 **Properties:**
 - Length (ticks)
-- Pattern numbers for each track.
+- Pattern selections for each track.
 - Comment. Appears above the page.
 - Tempo (BPM)
-- Meter: time signature in beats per bar, for highlighting bar lines.
+- Swing: duration, amount
+- Meter: time signature (beats per bar), for highlighting bar lines.
