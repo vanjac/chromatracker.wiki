@@ -3,8 +3,7 @@
 ### Units
 
 - **Tick:** Smallest possible unit of time. 192 ticks per quarter note. The length of a tick changes based on tempo.
-- **Tempo:** Beats per minute, where a quarter note is a beat.
-- **Pitch:** Measured in semitones or fractions of semitones. Note pitches range 10 octaves (120 notes) from C-0 to B-9. C-5 is "middle C."
+- **Pitch:** Measured in semitones. Note pitches range 10 octaves (120 notes) from C-0 to B-9. C-5 is "middle C."
 
 ## Song
 
@@ -133,4 +132,4 @@ Pages are arranged in order to build a song.
 - Pattern numbers for each track.
 - Comment. Appears above the page.
 - Tempo (BPM)
-- Meter: time signature in quarter notes per bar, for highlighting bar lines.
+- Meter: time signature in beats per bar, for highlighting bar lines.
