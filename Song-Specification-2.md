@@ -33,25 +33,23 @@ Instruments use a set of Samples to generate audio.
 - Volume
     - Global volume
     - ADSR
-    - Tremolo rate/depth: rate is scaled by tempo
     - Random variation: a random variation value is chosen when the note starts and persists throughout the note (with changes, etc.)
 - Panning
     - Global panning
     - Random variation
     - Pitch pan separation, center pitch
 - Pitch
-    - Global transpose, tuning
-    - Vibrato rate/depth
     - Random variation
     - Glide rate (scaled by tempo)
 - Filter
     - Filter type
     - Cutoff
     - Resonance
-    - Cutoff ADSR, envelope scale
-    - Cutoff LFO rate/depth
+    - Cutoff ADSR
     - Cutoff random variation
     - Cutoff velocity scaling
+- LFO target: volume/panning/pitch/cutoff
+- LFO rate, depth (rate is scaled by tempo)
 
 **Contains:**
 - Samples
