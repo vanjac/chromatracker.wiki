@@ -27,7 +27,7 @@ Instruments use a set of Samples to generate audio.
 - ID: any two capital letters or digits for identifying the instrument
 - Name
 - Color
-- New Note Action "NNA" (Cut, Continue, Off): action when a Note is interrupted by another note in the track.
+- New Note Action (Off, Cut, Continue): action when a Note is interrupted by another note in the track.
 - Random delay: applies to Note On/Off, but not Cut or other events
 - Unison: number of instances of the same note to play in unison (different Random values for each). Can be used for chorus-like effects.
 - Volume
@@ -37,7 +37,6 @@ Instruments use a set of Samples to generate audio.
     - Random variation: a random variation value is chosen when the note starts and persists throughout the note (with changes, etc.)
 - Panning
     - Global panning
-    - Panbrello rate/depth
     - Random variation
     - Pitch pan separation, center pitch
 - Pitch
@@ -46,7 +45,13 @@ Instruments use a set of Samples to generate audio.
     - Random variation
     - Glide rate (scaled by tempo)
 - Filter
-    - ?
+    - Filter type
+    - Cutoff
+    - Resonance
+    - Cutoff ADSR, envelope scale
+    - Cutoff LFO rate/depth
+    - Cutoff random variation
+    - Cutoff velocity scaling
 
 **Contains:**
 - Samples
@@ -106,7 +111,7 @@ An event performs an action on the most recent note playing in the track, at a s
 
 2 characters. Controls the playback of the note. Possible values:
 
-- Instrument ID: Note On. Start a note with the specified instrument. If a note was previously playing, trigger the NNA. Must specify pitch and velocity.
+- Instrument ID: Note On. Start a note with the specified instrument. If a note was previously playing, trigger the New Note Action. Must specify pitch and velocity.
 - (empty): Change velocity only, no pitch.
 - `~~`: Glide: glide note to new pitch using instrument glide rate. Must specify pitch.
 - `==`: Note Off. Note can still be controlled by velocity change and glide until new note starts. If pitch is specified, also functions as a glide.
