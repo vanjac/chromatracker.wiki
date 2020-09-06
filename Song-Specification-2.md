@@ -97,7 +97,7 @@ A sequence of Events. One event can play at a time.
 
 ## Event
 
-An event performs an action on a note playing in the track, at a specific time in the pattern. Events have data organized into columns. Events with no data have no effect and are automatically deleted.
+An event performs an action on the most recent note playing in the track, at a specific time in the pattern. Events have data organized into columns. Events with no data have no effect and are automatically deleted.
 
 **Properties:**
 - Time (ticks)
@@ -108,15 +108,15 @@ An event performs an action on a note playing in the track, at a specific time i
 
 2 characters. Controls the playback of the note. Possible values:
 
-- Instrument ID: Note On. Start a note with the specified instrument. If a note was previously playing, trigger the NNA.
-- (empty): Change velocity only
-- `~~`: Glide: glide note to new pitch using instrument glide rate
-- `==`: Note Off. Note can still be controlled by velocity change and glide until new note starts
-- `//`: Note Cut. Note ends and cannot be resumed. Can be used before or after Off.
+- Instrument ID: Note On. Start a note with the specified instrument. If a note was previously playing, trigger the NNA. Must specify pitch and velocity.
+- (empty): Change velocity only, no pitch.
+- `~~`: Glide: glide note to new pitch using instrument glide rate. Must specify pitch.
+- `==`: Note Off. Note can still be controlled by velocity change and glide until new note starts. If pitch is specified, also functions as a glide.
+- `//`: Note Cut. Note ends and cannot be resumed. Can be used before or after Off. No pitch or velocity.
 
 ### Pitch column
 
-3 characters. Sets the pitch of the note. First character is note letter `A` to `G`, second character is `#` or `-`, third character is note octave `0` to `9`. Column can also be empty.
+3 characters. Sets the pitch of the note, or the target of a glide. First character is note letter `A` to `G`, second character is `#` or `-`, third character is note octave `0` to `9`. Column can also be empty.
 
 ### Velocity column
 
