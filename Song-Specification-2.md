@@ -29,11 +29,10 @@ Instruments use a set of Samples to generate audio.
 - Color
 - New Note Action (Off, Cut, Continue): action when a Note is interrupted by another note in the track.
 - Random delay: applies to Note On/Off, but not Cut or other events
-- Unison: number of instances of the same note to play in unison (different Random values for each). Can be used for chorus-like effects.
 - Volume
     - Global volume
     - ADSR
-    - Random variation: a random variation value is chosen when the note starts and persists throughout the note (with changes, etc.)
+    - Random variation: a random variation value is chosen when the note starts and persists throughout the note (with events, etc.)
 - Panning
     - Global panning
     - Random variation
@@ -48,6 +47,7 @@ Instruments use a set of Samples to generate audio.
     - Cutoff ADSR
     - Cutoff random variation
     - Cutoff velocity scaling
+- Chorus
 - LFO target: volume/panning/pitch/cutoff
 - LFO rate, depth (rate is scaled by tempo)
 
@@ -70,8 +70,6 @@ A single audio waveform used to generate sound for an Instrument. Can respond to
 - Transpose (or base note)
 - Either: finetune (cents), or beat sync (beats)
 - Key range start/end: the sample will only play for pitches inside this range. This is used to build key maps of different samples in the instrument. Ranges can overlap for samples to mix with each other.
-- Fixed volume on/off: volume doesn't change with note velocity / envelope
-- Fixed pitch on/off: pitch doesn't change with note pitch / envelope
 
 ## Track
 
