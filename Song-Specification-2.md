@@ -65,7 +65,7 @@ A single audio waveform used to generate sound for an Instrument. Can respond to
 - Volume
 - Panning
 - Transpose (or base note)
-- Tuning
+- Either: finetune (cents), or beat sync (beats)
 - Key range start/end: the sample will only play for pitches inside this range. This is used to build key maps of different samples in the instrument. Ranges can overlap for samples to mix with each other.
 - Fixed volume on/off: volume doesn't change with note velocity / envelope
 - Fixed pitch on/off: pitch doesn't change with note pitch / envelope
