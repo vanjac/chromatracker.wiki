@@ -28,6 +28,7 @@ Instruments use a set of Samples to generate audio.
 - Name
 - Color
 - New Note Action (Off, Cut, Continue): action when a Note is interrupted by another note in the track.
+- Sample overlap: Mix, Random
 - Random delay: applies to Note On/Off, but not Cut or other events
 - Volume
     - Global volume
@@ -68,7 +69,7 @@ A single audio waveform used to generate sound for an Instrument. Can respond to
 - Panning
 - Transpose (or base note)
 - Either: finetune (cents), or beat sync (beats)
-- Key range start/end: the sample will only play for pitches inside this range. This is used to build key maps of different samples in the instrument. Ranges can overlap for samples to mix with each other.
+- Key range start/end: the sample will only play for pitches inside this range. This is used to build key maps of different samples in the instrument. Ranges can overlap (see instrument Sample Overlap setting).
 
 ## Track
 
