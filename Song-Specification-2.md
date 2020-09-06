@@ -61,8 +61,8 @@ A single audio waveform used to generate sound for an Instrument. Can respond to
 
 **Properties:**
 - Waveform, format, sample rate
-- Playback mode (Normal, Loop, Sustain Loop): Normal plays through once. Loop plays and loops forever. Sustain Loop plays and loops until note off, then completes the sample.
-- Loop (if enabled):
+- Playback mode (Once, Loop, Sustain Loop): Once plays only the loop section once (with ping-pong if enabled). Loop plays from the beginning and loops forever. Sustain Loop plays and loops until note off, then completes the sample.
+- Loop:
     - Loop type (Forward, Ping-pong)
     - Start location, End location
     - Auto cross fade: fade at the loop point to mask cuts
@@ -109,9 +109,8 @@ An event performs an action on the most recent note playing in the track, at a s
 2 characters. Controls the playback of the note. Possible values:
 
 - Instrument ID: Note On. Start a note with the specified instrument. If a note was previously playing, trigger the New Note Action. Must specify pitch and velocity.
-- (empty): Change velocity only, no pitch.
-- `~~`: Glide: glide note to new pitch using instrument glide rate. Must specify pitch.
-- `==`: Note Off. Note can still be controlled by velocity change and glide until new note starts. If pitch is specified, also functions as a glide.
+- (empty): If pitch is specified, start glide to new pitch. Set velocity if specified.
+- `==`: Note Off. Note can still be controlled by velocity change and glide until new note starts. If pitch is specified, start glide.
 - `//`: Note Cut. Note ends and cannot be resumed. Can be used before or after Off. No pitch or velocity.
 
 ### Pitch column
@@ -132,6 +131,7 @@ Pages are arranged in order to build a song.
 - Length (ticks)
 - Pattern selections for each track.
 - Comment. Appears above the page.
-- Tempo (BPM)
-- Swing: duration, amount
-- Meter: time signature (beats per bar), for highlighting bar lines.
+- Playback properties: optional, use previous if not set
+    - Tempo (BPM)
+    - Swing: duration, amount
+    - Meter: time signature (beats per bar), for highlighting bar lines.
