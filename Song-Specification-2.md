@@ -57,19 +57,18 @@ A single audio waveform used to generate sound for an Instrument. Can respond to
 
 **Properties:**
 - Waveform, format, sample rate
-- Transpose
-- Tuning
-- Volume
-- Panning
-- Interpolation mode (None, Linear, etc...)
 - Playback mode (Normal, Loop, Sustain Loop): Normal plays through once. Loop plays and loops forever. Sustain Loop plays and loops until note off, then completes the sample.
 - Loop (if enabled):
     - Loop type (Forward, Ping-pong)
     - Start location, End location
     - Auto cross fade: fade at the loop point to mask cuts
+- Volume
+- Panning
+- Transpose (or base note)
+- Tuning
 - Key range start/end: the sample will only play for pitches inside this range. This is used to build key maps of different samples in the instrument. Ranges can overlap for samples to mix with each other.
-- Fixed volume on/off: whether volume should be constant or change with note velocity / envelope
-- Fixed pitch on/off: whether pitch should be constant or change with note pitch / envelope
+- Fixed volume on/off: volume doesn't change with note velocity / envelope
+- Fixed pitch on/off: pitch doesn't change with note pitch / envelope
 
 ## Track
 
