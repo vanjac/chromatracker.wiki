@@ -50,6 +50,7 @@ Instruments use a set of Samples to generate audio.
     - Cutoff velocity scaling
 - LFO target: volume/panning/pitch/cutoff
 - LFO rate, depth (rate is scaled by tempo)
+- LFO sync: 0, 90, 180, 270, Global, Random
 
 **Contains:**
 - Samples
