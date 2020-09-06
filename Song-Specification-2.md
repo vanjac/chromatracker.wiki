@@ -47,7 +47,6 @@ Instruments use a set of Samples to generate audio.
     - Cutoff ADSR
     - Cutoff random variation
     - Cutoff velocity scaling
-- Chorus
 - LFO target: volume/panning/pitch/cutoff
 - LFO rate, depth (rate is scaled by tempo)
 
