@@ -97,29 +97,21 @@ A sequence of Events. One event can play at a time.
 
 ## Event
 
-An event performs an action on the most recent note playing in the track, at a specific time in the pattern. Events have data organized into columns. Events with no data have no effect and are automatically deleted.
+An event performs an action on the most recent note playing in the track, at a specific time in the pattern. Events with no data have no effect and are automatically deleted.
 
 **Properties:**
 - Time (ticks)
-- Data columns: Instrument, Pitch, Velocity
-
+- Instrument (see below)
+- Pitch: sets the pitch of the note or the target of a glide. Can be empty.
+- Velocity: sets the velocity of the note. Empty to keep previous.
 
 ### Instrument column
 
 2 characters. Controls the playback of the note. Possible values:
 
 - Instrument ID: Note On. Start a note with the specified instrument. If a note was previously playing, trigger the New Note Action. Must specify pitch and velocity.
-- (empty): If pitch is specified, start glide to new pitch. Set velocity if specified.
-- `==`: Note Off. Note can still be controlled by velocity change and glide until new note starts. If pitch is specified, start glide.
-- `//`: Note Cut. Note ends and cannot be resumed. Can be used before or after Off. No pitch or velocity.
-
-### Pitch column
-
-3 characters. Sets the pitch of the note, or the target of a glide. First character is note letter `A` to `G`, second character is `#` or `-`, third character is note octave `0` to `9`. Column can also be empty.
-
-### Velocity column
-
-2 characters. Sets the velocity of the note. Velocity values range from 0 to 100. Column can also be empty.
+- Empty: If pitch is specified, start glide to new pitch.
+- Note Off: Note can still be controlled by velocity change and glide until new note starts. If pitch is specified, start glide. Use 0 velocity for note cut.
 
 ## Page
 
