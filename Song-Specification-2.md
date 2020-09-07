@@ -45,12 +45,14 @@ Instruments use a set of Samples to generate audio.
     - Filter type
     - Cutoff
     - Resonance
+    - Drive
     - Cutoff ADSR
     - Cutoff random variation
     - Cutoff velocity scaling
-- LFO target: volume/panning/pitch/cutoff
-- LFO rate, depth (rate is scaled by tempo)
-- LFO sweep
+- LFO
+    - Target: off/volume/panning/pitch/cutoff
+    - Rate, depth (rate is scaled by tempo)
+    - Sweep
 
 **Contains:**
 - Samples
@@ -104,6 +106,7 @@ An event performs an action on the most recent note playing in the track, at a s
 - Instrument (see below)
 - Pitch: sets the pitch of the note or the target of a glide. Can be empty.
 - Velocity: sets the velocity of the note. Empty to keep previous.
+- Velocity slide on/off: slide from current velocity to next velocity event
 
 ### Instrument column
 
