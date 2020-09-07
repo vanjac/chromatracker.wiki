@@ -99,10 +99,16 @@ A sequence of Events. One event can play at a time.
 
 ## Event
 
-An event performs an action on the most recent note playing in the track, at a specific time in the pattern. Events with no data have no effect and are automatically deleted.
+A point in time in a pattern. There are multiple types of events. Events with no data are automatically deleted.
 
 **Properties:**
 - Time (ticks)
+
+## Note event
+
+Performs an action on the most recent note playing in the track.
+
+**Properties:**
 - Instrument (see below)
 - Pitch: sets the pitch of the note or the target of a glide. Can be empty.
 - Velocity: sets the velocity of the note. Empty to keep previous.
@@ -115,6 +121,13 @@ An event performs an action on the most recent note playing in the track, at a s
 - Instrument ID: Note On. Start a note with the specified instrument. If a note was previously playing, trigger the New Note Action. Must specify pitch and velocity.
 - Empty: If pitch is specified, start glide to new pitch.
 - Note Off: Note can still be controlled by velocity change and glide until new note starts. If pitch is specified, start glide. Use 0 velocity for note cut.
+
+## Label event
+
+No action.
+
+**Properties:**
+- Text
 
 ## Page
 
