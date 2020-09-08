@@ -29,29 +29,28 @@ Instruments use a set of Samples to generate audio.
 - Color
 - New Note Action (Off, Cut, Continue): action when a Note is interrupted by another note in the track.
 - Sample overlap: Mix, Random
-- Random delay: applies to Note On/Off, but not Cut or other events
+- Random delay: applies to Note On/Off, but not glide or velocity change
 - Volume
     - Global volume
     - ADSR: scaled by tempo
-    - Random variation: a random variation value is chosen when the note starts and persists throughout the note (with events, etc.)
 - Panning
     - Global panning
-    - Random variation
     - Pitch pan separation, center pitch
 - Pitch
-    - Random variation
     - Glide rate (scaled by tempo)
 - Filter
     - Filter type
     - Cutoff
     - Resonance
     - Cutoff ADSR
-    - Cutoff random variation
     - Cutoff velocity scaling
 - LFO
     - Target: off/volume/panning/pitch/cutoff
     - Rate, depth (rate is scaled by tempo)
     - Sweep
+- Random variation: chosen when the note starts, persists throughout
+    - Target: off/volume/panning/pitch/cutoff
+    - Swing
 
 **Contains:**
 - Samples
@@ -80,6 +79,7 @@ A channel for playing Notes. Each track has its own set of Patterns for triggeri
 During playback the track maintains a set of currently playing Notes. These include at most one note being held, and others that have been released but not ended yet. Note Events operate on the most recent note, even if it was released.
 
 **Properties:**
+- Name
 - Mute
 
 **Contains:**
