@@ -32,7 +32,7 @@ Instruments use a set of Samples to generate audio.
 - Random delay: applies to Note On/Off, but not Cut or other events
 - Volume
     - Global volume
-    - ADSR
+    - ADSR: scaled by tempo
     - Random variation: a random variation value is chosen when the note starts and persists throughout the note (with events, etc.)
 - Panning
     - Global panning
