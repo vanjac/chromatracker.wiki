@@ -37,13 +37,15 @@ Instruments use a set of Samples to generate audio.
     - Global panning
     - Pitch pan separation, center pitch
 - Pitch
+    - Transpose
+    - Finetune
     - Glide rate (scaled by tempo)
 - Filter
     - Filter type
     - Cutoff
     - Resonance
     - Cutoff ADSR
-    - Cutoff velocity scaling
+    - Cutoff velocity tracking
 - LFO
     - Target: off/volume/panning/pitch/cutoff
     - Rate, depth (rate is scaled by tempo)
@@ -68,7 +70,7 @@ A single audio waveform used to generate sound for an Instrument. Can respond to
     - Auto cross fade: fade at the loop point to mask cuts
 - Volume
 - Panning
-- Transpose (or base note)
+- Base key
 - Either: finetune (cents), or beat sync (beats), or pitch shift (cents and beats)
 - Key range start/end: the sample will only play for pitches inside this range. This is used to build key maps of different samples in the instrument. Ranges can overlap (see instrument Sample Overlap setting).
 
@@ -151,5 +153,4 @@ Pages are arranged in order to build a song.
 - Comment. Appears above the page.
 - Playback properties: optional, use previous if not set
     - Tempo (BPM)
-    - Swing: duration, amount
     - Meter: time signature (beats per bar), for highlighting bar lines.
