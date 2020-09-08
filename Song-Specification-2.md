@@ -49,6 +49,7 @@ Instruments use a set of Samples to generate audio.
 - LFO
     - Target: off/volume/panning/pitch/cutoff
     - Rate, depth (rate is scaled by tempo)
+    - Sync: Note/Global
 - Random variation: chosen when the note starts, persists throughout
     - Target: off/volume/panning/pitch/cutoff
     - Swing
