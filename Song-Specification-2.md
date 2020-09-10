@@ -71,7 +71,7 @@ A single audio waveform used to generate sound for an Instrument. Can respond to
 - Volume
 - Panning
 - Base key
-- Either: finetune (cents), or beat sync (beats), or pitch shift (cents and beats)
+- Either: finetune (cents), or beat sync (ticks), or pitch shift (cents and ticks)
 - Key range start/end: the sample will only play for pitches inside this range. This is used to build key maps of different samples in the instrument. Ranges can overlap (see instrument Sample Overlap setting).
 
 ## Track
@@ -122,17 +122,6 @@ Performs an action on the most recent note playing in the track.
 - Instrument ID: Note On. Start a note with the specified instrument. If a note was previously playing, trigger the New Note Action. Must specify pitch and velocity.
 - Empty: If pitch is specified, start glide to new pitch.
 - Note Off: Note can still be controlled by velocity change and glide until new note starts. If pitch is specified, start glide. Use 0 velocity for note cut.
-
-## Recording event
-
-Play an audio clip, pitch shifted and time stretched to match tempo. Like a note event with a simple embedded instrument. Glides are instant.
-
-**Properties:**
-- Waveform, format, sample rate
-- Length (ticks)
-- Pitch
-- Velocity
-- Velocity slide on/off
 
 ## Label event
 
