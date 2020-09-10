@@ -63,7 +63,7 @@ Instruments use a set of Samples to generate audio.
 A single audio waveform used to generate sound for an Instrument. Can respond to Note On/Off events by playing/looping sections.
 
 **Properties:**
-- Waveform, format, sample rate
+- Waveform, sample rate, channels
 - Playback mode (Once, Loop, Sustain Loop): Once plays only the loop section once (with ping-pong if enabled). Loop plays from the beginning and loops forever. Sustain Loop plays and loops until note off, then completes the sample.
 - Loop:
     - Loop type (Forward, Ping-pong)
