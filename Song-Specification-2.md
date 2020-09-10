@@ -27,6 +27,7 @@ Instruments use a set of Samples to generate audio.
 - ID: any two capital letters or digits for identifying the instrument
 - Name
 - Color
+- Show waveform + autoseek on/off
 - New Note Action (Off, Cut, Continue): action when a Note is interrupted by another note in the track.
 - Sample overlap: Mix, Random
 - Random delay: applies to Note On/Off, but not glide or velocity change
