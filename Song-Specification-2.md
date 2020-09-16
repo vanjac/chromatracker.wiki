@@ -55,7 +55,7 @@ Instruments use a set of Samples to generate audio.
     - Target: off/volume/panning/pitch/cutoff
     - Swing
 - Mod
-    - Target: off/panning/cutoff/lfo-depth
+    - Target: off/panning/pitch/cutoff/lfo-depth
 
 **Contains:**
 - Samples
