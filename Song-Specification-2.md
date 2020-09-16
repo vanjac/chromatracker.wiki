@@ -54,6 +54,8 @@ Instruments use a set of Samples to generate audio.
 - Random variation: chosen when the note starts, persists throughout
     - Target: off/volume/panning/pitch/cutoff
     - Swing
+- Mod
+    - Target: off/panning/cutoff/lfo-depth
 
 **Contains:**
 - Samples
@@ -69,7 +71,6 @@ A single audio waveform used to generate sound for an Instrument. Can respond to
 - Loop:
     - Loop type (Forward, Ping-pong)
     - Start location, End location
-    - Auto cross fade: fade at the loop point to mask cuts
 - Volume
 - Panning
 - Base key
@@ -116,6 +117,8 @@ Performs an action on the most recent note playing in the track.
 - Pitch: sets the pitch of the note or the target of a glide. Can be empty.
 - Velocity: sets the velocity of the note. Empty to keep previous.
 - Velocity slide on/off: slide from current velocity to next velocity event
+- Mod
+- Mod slide on/off
 
 ### Instrument column
 
@@ -123,7 +126,7 @@ Performs an action on the most recent note playing in the track.
 
 - Instrument ID: Note On. Start a note with the specified instrument. If a note was previously playing, trigger the New Note Action. Must specify pitch and velocity.
 - Empty: If pitch is specified, start glide to new pitch.
-- Note Off: Note can still be controlled by velocity change and glide until new note starts. If pitch is specified, start glide. Use 0 velocity for note cut.
+- Note Off: Note can still be controlled by velocity/mod change and glide until new note starts. If pitch is specified, start glide. Use 0 velocity for note cut.
 
 ## Label event
 
