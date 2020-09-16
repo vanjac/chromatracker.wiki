@@ -28,8 +28,8 @@ Instruments use a set of Samples to generate audio.
 - Name
 - Color
 - Show waveform + autoseek on/off
-- New Note Action (Off, Cut, Continue): action when a Note is interrupted by another note in the track.
 - Sample overlap: Mix, Random
+- New Note Action (Off, Cut, Continue): action when a Note is interrupted by another note in the track.
 - Random delay: applies to Note On/Off, but not glide or velocity change
 - Volume
     - Global volume
@@ -40,7 +40,7 @@ Instruments use a set of Samples to generate audio.
 - Pitch
     - Transpose
     - Finetune
-    - Glide rate (scaled by tempo)
+    - Glide response (scaled by tempo)
 - Filter
     - Filter type
     - Cutoff
