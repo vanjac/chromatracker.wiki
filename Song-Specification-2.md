@@ -46,7 +46,6 @@ Instruments use a set of Samples to generate audio.
     - Cutoff
     - Resonance
     - Cutoff ADSR
-    - Cutoff velocity tracking
 - LFO
     - Target: off/volume/panning/pitch/cutoff
     - Rate, depth (rate is scaled by tempo)
@@ -54,8 +53,10 @@ Instruments use a set of Samples to generate audio.
 - Random variation: chosen when the note starts, persists throughout
     - Target: off/volume/panning/pitch/cutoff
     - Swing
-- Mod
-    - Target parameter
+- Velocity control
+    - Control volume on/off
+    - Target: panning/pitch/cutoff/lfo-depth
+    - Scale, inverse on/off
 
 **Contains:**
 - Samples
@@ -117,8 +118,6 @@ Performs an action on the most recent note playing in the track.
 - Pitch: sets the pitch of the note or the target of a glide. Can be empty. Pitches above 128 correspond to global automation parameters controlled by velocity.
 - Velocity: sets the velocity of the note. Empty to keep previous.
 - Velocity slide on/off: slide from current velocity to next velocity event
-- Mod
-- Mod slide on/off
 
 ### Instrument column
 
