@@ -125,7 +125,7 @@ Performs an action on the most recent note playing in the track.
 
 - Instrument ID: Note On. Start a note with the specified instrument. If a note was previously playing, trigger the New Note Action. Must specify pitch and velocity.
 - Empty: If pitch is specified, start glide to new pitch.
-- Note Off: Note can still be controlled by velocity/mod change and glide until new note starts. If pitch is specified, start glide. Use 0 velocity for note cut.
+- Note Off: Note can still be controlled by velocity change and glide until new note starts. If pitch is specified, start glide. Use 0 velocity for note cut.
 
 ## Label event
 
