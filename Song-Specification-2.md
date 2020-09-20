@@ -114,7 +114,7 @@ Performs an action on the most recent note playing in the track.
 
 **Properties:**
 - Instrument (see below)
-- Pitch: sets the pitch of the note or the target of a glide. Can be empty.
+- Pitch: sets the pitch of the note or the target of a glide. Can be empty. Pitches above 128 correspond to global automation parameters controlled by velocity.
 - Velocity: sets the velocity of the note. Empty to keep previous.
 - Velocity slide on/off: slide from current velocity to next velocity event
 - Mod
