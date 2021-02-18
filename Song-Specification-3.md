@@ -63,7 +63,6 @@ A sequence of Events. One event can play at a time.
 
 **Properties:**
 - ID
-- Length (ticks)
 
 **Contains:**
 - Events
@@ -74,10 +73,16 @@ A point in time in a pattern. Performs an action on the current note playing in 
 
 **Properties:**
 - Time (ticks)
-- Sample ID: if given, restart note. Empty to continue previous. Special ID to cut note.
+- Sample ID: if given, restart note. Empty to continue previous.
 - Pitch: set the pitch of the note or the target of a glide (if no sample). Empty to keep previous.
 - Control: set / fade the control parameter. Empty to keep previous value of target parameter.
 - Slide on/off: instant set pitch/control if given, and glide/fade to next event, instead of using response settings.
+
+### Special Events
+
+These are represented with a special Sample ID, and have no other data.
+- Note cut: stop the currently playing note
+- Repeat: marks the end of the pattern; pattern loops past this point. No events allowed after repeat.
 
 ## Page
 
