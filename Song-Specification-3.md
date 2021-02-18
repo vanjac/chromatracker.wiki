@@ -61,9 +61,6 @@ One note can be playing at a time per track. New notes interrupt the previous no
 
 A sequence of Events. One event can play at a time.
 
-**Properties:**
-- ID
-
 **Contains:**
 - Events
 
