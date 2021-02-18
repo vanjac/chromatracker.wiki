@@ -72,7 +72,7 @@ A point in time in a pattern. Performs an action on the current note playing in 
 - Time (ticks)
 - Sample ID: if given, restart note. Empty to continue previous.
 - Pitch: set the pitch of the note or the target of a glide (if no sample). Empty to keep previous.
-- Control: set / fade the control parameter. Empty to keep previous value of target parameter.
+- Control: 0-100, set / fade the control parameter. Empty to keep previous value of target parameter.
 - Slide on/off: instant set pitch/control if given, and glide/fade to next event, instead of using response settings.
 
 ### Special Events
