@@ -82,7 +82,7 @@ A point in time in a pattern. Performs an action on the current note playing in 
 
 These are represented with a special Sample ID, and have no other data.
 - Note cut: stop the currently playing note
-- Repeat: marks the end of the pattern; pattern loops past this point. No events allowed after repeat.
+- Loop: marks the end of the pattern; pattern loops past this point. No events allowed after loop.
 
 ## Page
 
