@@ -22,30 +22,23 @@ A complete self-contained music file.
 A single audio waveform used to generate sound for Notes. Each note/track behaves independently as a separate instance of the sampler.
 
 **Properties:**
-
-- ID: any two capital letters or digits for identifying the instrument
-- Name
+- ID: any two capital letters or digits for identifying the sample
 - Color
-
 - Waveform, sample rate, channels
 - Loop mode (Once, Forward, Ping-pong): Once plays only the loop section once. The other modes play from the beginning and loop forever.
 - Loop start, loop end
-
 - Volume
 - Panning
 - Transpose
 - Finetune
-
 - Filter
     - Filter type
     - Cutoff
     - Resonance
-
 - LFO
     - Target: Off / Volume / Panning / Pitch / Cutoff
     - Rate, depth (rate is scaled by tempo)
     - Sync: Note/Song/Random
-
 - Random Delay: applies to Note start only
 - Glide response (scaled by tempo)
 - Velocity control target: Volume / Panning / Pitch / Cutoff / LFO depth
@@ -57,7 +50,6 @@ A channel for playing Notes. Each track has its own set of Patterns for triggeri
 One note can be playing at a time per track. New notes interrupt the previous note.
 
 **Properties:**
-- Name
 - Mute
 
 **Contains:**
