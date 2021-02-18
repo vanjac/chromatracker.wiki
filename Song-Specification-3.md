@@ -32,18 +32,18 @@ A single audio waveform used to generate sound for Notes. Each note/track behave
 - Transpose
 - Finetune
 - Filter
-    - Filter type
-    - Cutoff
+    - Filter type (lowpass, highpass, bandpass, ...)
+    - Frequency
     - Resonance
 - LFO
-    - Target: Off / Volume / Panning / Pitch / Cutoff
+    - Target: Off / Volume / Panning / Pitch / Filter Freq
     - Rate, depth (rate is scaled by tempo)
-    - Sync: Note/Song/Random
+    - Sync: Note/Track/Random
 - Random Delay: applies to Note start only
 - Glide response (scaled by tempo)
 - Fade in response: applies to increasing velocity, including Note start (from zero). If velocity target is Panning or Pitch, there is only one fade response parameter, and it doesn't apply to Note start.
 - Fade out response: applies to decreasing velocity.
-- Velocity control target: Volume / Panning / Pitch / Cutoff / LFO depth
+- Velocity control target: Volume / Panning / Pitch / Filter Freq / LFO depth
 
 ## Track
 
@@ -77,7 +77,7 @@ A point in time in a pattern. Performs an action on the current note playing in 
 - Sample ID: if given, restart note. Empty to continue previous. Special ID to cut note.
 - Pitch: set the pitch of the note or the target of a glide (if no sample). Empty to keep previous.
 - Velocity: set / fade the velocity of the note. Empty to keep previous.
-- Slide on/off: glides/fades last until the next event, instead of using response settings.
+- Slide on/off: instant set pitch/velocity if given, and glide/fade to next event, instead of using response settings.
 
 ## Page
 
