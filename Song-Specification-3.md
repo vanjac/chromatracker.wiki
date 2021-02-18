@@ -2,7 +2,7 @@
 
 ### Units
 
-- **Tick:** Smallest possible unit of time. 192 ticks per quarter note. The length of a tick changes based on tempo.
+- **Tick:** Smallest possible unit of time. 192 ticks per beat. The length of a tick changes based on tempo.
 - **Pitch:** Measured in semitones. Note pitches range 10 octaves (120 notes) from C-0 to B-9. C-5 is "middle C."
 
 ## Song
@@ -32,7 +32,7 @@ A single audio waveform used to generate sound for Notes. Each note/track behave
 - Transpose
 - Finetune
 - Filter
-    - Filter type (lowpass, highpass, bandpass, ...)
+    - Filter type: Off/Lowpass/Highpass/Bandpass/...
     - Frequency
     - Resonance
 - LFO
@@ -40,10 +40,10 @@ A single audio waveform used to generate sound for Notes. Each note/track behave
     - Rate, depth (rate is scaled by tempo)
     - Sync: Note/Track/Random
 - Random Delay: applies to Note start only
+- Control target: Volume / Panning / Pitch / Filter Freq / LFO depth. The target parameter is disabled (except Volume/Pitch which modulate existing parameters), and is not reset to a default value on Note start.
 - Glide response (scaled by tempo)
-- Fade in response: applies to increasing velocity, including Note start (from zero). If velocity target is Panning or Pitch, there is only one fade response parameter, and it doesn't apply to Note start.
-- Fade out response: applies to decreasing velocity.
-- Velocity control target: Volume / Panning / Pitch / Filter Freq / LFO depth
+- Fade in response: applies to increasing Control, including Note start (from zero). If control target is Panning or Pitch, there is only one fade response parameter, and it doesn't apply to Note start.
+- Fade out response: applies to decreasing Control.
 
 ## Track
 
@@ -76,8 +76,8 @@ A point in time in a pattern. Performs an action on the current note playing in 
 - Time (ticks)
 - Sample ID: if given, restart note. Empty to continue previous. Special ID to cut note.
 - Pitch: set the pitch of the note or the target of a glide (if no sample). Empty to keep previous.
-- Velocity: set / fade the velocity of the note. Empty to keep previous.
-- Slide on/off: instant set pitch/velocity if given, and glide/fade to next event, instead of using response settings.
+- Control: set / fade the control parameter. Empty to keep previous value of target parameter.
+- Slide on/off: instant set pitch/control if given, and glide/fade to next event, instead of using response settings.
 
 ## Page
 
