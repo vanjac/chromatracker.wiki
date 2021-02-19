@@ -11,6 +11,7 @@ A complete self-contained music file.
 
 **Properties:**
 - Master volume
+- Page loop start, end: when the end page is complete, loop back to start page
 
 **Contains:**
 - Samples
