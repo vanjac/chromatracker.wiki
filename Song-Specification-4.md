@@ -32,6 +32,7 @@ A single audio waveform used to generate sound for Notes. Each track behaves ind
 - Panning
 - Transpose
 - Finetune
+- Interpolation mode (Smooth, Crunchy)
 
 ## Track
 
