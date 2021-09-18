@@ -65,6 +65,6 @@ A point in time in a pattern. Performs an action on the current note playing in 
 **Properties:**
 - Time (ticks)
 - Sample ID: if given, restart note. Empty to continue previous.
-- Pitch: set the pitch of the note or the target of a glide (if no sample). Empty to keep previous.
+- Pitch: Empty to keep previous.
 - Volume: 0-100. Empty to keep previous.
 - Slide on/off: Glide/fade to next event.
