@@ -16,7 +16,7 @@ A complete self-contained music file.
 **Contains:**
 - Samples
 - Tracks
-- Pages
+- Pages + Separators
 
 ## Sample
 
@@ -48,9 +48,15 @@ A section of a song. Contains a sequence of events per track.
 **Properties:**
 - Length (ticks)
 - Events for each track
-- Playback properties: optional, use previous if not set
-    - Tempo (BPM)
-    - Meter: time signature (beats per bar), for highlighting bar lines.
+
+## Separator
+
+Can be inserted between pages to divide the song into parts. All songs start with a separator.
+
+**Properties:**
+- Title
+- Tempo (BPM, optional)
+- Meter (optional): time signature (beats per bar), for highlighting bar lines
 
 ## Event
 
