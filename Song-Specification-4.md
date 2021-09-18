@@ -1,0 +1,63 @@
+## General Concepts
+
+### Units
+
+- **Tick:** Smallest possible unit of time. 192 ticks per beat. The length of a tick changes based on tempo.
+- **Pitch:** Measured in semitones. Note pitches range 10 octaves (120 notes) from C-0 to B-9. C-5 is "middle C."
+
+## Song
+
+A complete self-contained music file.
+
+**Properties:**
+- Master volume
+- Page loop start, end: when the end page is complete, loop back to start page
+
+**Contains:**
+- Samples
+- Tracks
+- Pages
+
+## Sample
+
+A single audio waveform used to generate sound for Notes. Each track behaves independently as a separate sampler.
+
+**Properties:**
+- ID: any two capital letters or digits for identifying the sample
+- Color
+- Waveform, sample rate, channels
+- Loop mode (Once, Forward, Ping-pong): Once plays only the loop section once. The other modes play from the beginning and loop forever.
+- Loop start, loop end
+- Volume
+- Panning
+- Transpose
+- Finetune
+
+## Track
+
+A channel for playing Notes. One note can be playing at a time per track. New notes interrupt the previous note.
+
+**Properties:**
+- Mute
+
+## Page
+
+A section of a song. Contains a sequence of events per track.
+
+**Properties:**
+- Length (ticks)
+- Events for each track
+- Playback properties: optional, use previous if not set
+    - Tempo (BPM)
+    - Meter: time signature (beats per bar), for highlighting bar lines.
+
+## Event
+
+A point in time in a pattern. Performs an action on the current note playing in the track. Events with no data are automatically deleted.
+
+**Properties:**
+- Time (ticks)
+- Sample ID: if given, restart note. Empty to continue previous.
+- Pitch: set the pitch of the note or the target of a glide (if no sample). Empty to keep previous.
+- Volume: 0-100. Empty to keep previous.
+- Slide on/off: Glide/fade to next event.
