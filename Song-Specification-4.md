@@ -40,6 +40,8 @@ A single audio waveform used to generate sound for Notes. Each track behaves ind
 A channel for playing Notes. One note can be playing at a time per track. New notes interrupt the previous note.
 
 **Properties:**
+- Volume
+- Panning
 - Mute
 
 ## Page
@@ -71,3 +73,6 @@ A point in time in a pattern. Performs an action on the current note playing in 
 - Special:
   - Fade out: use sample fade setting
   - Slide: Glide/fade to next event.
+  - Other ideas... (TODO)
+    - Auto glide
+    - Vibrato (also vibrato + fade out)
