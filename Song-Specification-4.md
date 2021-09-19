@@ -66,7 +66,6 @@ A point in time in a pattern. Performs an action on the current note playing in 
 **Properties:**
 - Time (ticks)
 - Sample ID: if given, restart note. Empty to continue previous.
-  - Special ID for Off (fade out)
 - Pitch: Empty to keep previous.
 - Volume: 0-100. Empty to keep previous.
 - Special:
