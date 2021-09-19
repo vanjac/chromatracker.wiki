@@ -26,13 +26,14 @@ A single audio waveform used to generate sound for Notes. Each track behaves ind
 - ID: any two capital letters or digits for identifying the sample
 - Color
 - Waveform, sample rate, channels
+- Interpolation mode (Smooth, Crunchy)
 - Loop mode (Once, Forward, Ping-pong): Once plays only the loop section once. The other modes play from the beginning and loop forever.
 - Loop start, loop end
 - Volume
 - Panning
 - Transpose
 - Finetune
-- Interpolation mode (Smooth, Crunchy)
+- Fade out rate
 
 ## Track
 
@@ -65,6 +66,7 @@ A point in time in a pattern. Performs an action on the current note playing in 
 **Properties:**
 - Time (ticks)
 - Sample ID: if given, restart note. Empty to continue previous.
+  - Special ID for Off (fade out)
 - Pitch: Empty to keep previous.
 - Volume: 0-100. Empty to keep previous.
 - Slide on/off: Glide/fade to next event.
