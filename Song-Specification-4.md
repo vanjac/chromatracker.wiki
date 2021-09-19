@@ -30,7 +30,6 @@ A single audio waveform used to generate sound for Notes. Each track behaves ind
 - Loop mode (Once, Forward, Ping-pong): Once plays only the loop section once. The other modes play from the beginning and loop forever.
 - Loop start, loop end
 - Volume
-- Panning
 - Transpose
 - Finetune
 - Fade out rate
