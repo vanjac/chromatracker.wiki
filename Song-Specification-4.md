@@ -69,4 +69,6 @@ A point in time in a pattern. Performs an action on the current note playing in 
   - Special ID for Off (fade out)
 - Pitch: Empty to keep previous.
 - Volume: 0-100. Empty to keep previous.
-- Slide on/off: Glide/fade to next event.
+- Special:
+  - Fade out: use sample fade setting
+  - Slide: Glide/fade to next event.
