@@ -32,7 +32,8 @@ A single audio waveform used to generate sound for Notes. Each track behaves ind
 - Volume
 - Transpose
 - Finetune
-- Fade out rate
+- Special
+  - Fade out rate
 
 ## Track
 
