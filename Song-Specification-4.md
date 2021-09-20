@@ -11,12 +11,12 @@ A complete self-contained music file.
 
 **Properties:**
 - Master volume
-- Page loop start, end: when the end page is complete, loop back to start page
+- Section loop start, end: when the end section is complete, loop back to start section
 
 **Contains:**
 - Samples
 - Tracks
-- Pages + Separators
+- Sections
 
 ## Sample
 
@@ -44,26 +44,21 @@ A channel for playing Notes. One note can be playing at a time per track. New no
 - Panning
 - Mute
 
-## Page
+## Section
 
-A section of a song. Contains a sequence of events per track.
+Divides song into parts. Each section contains a sequence of events per track, and can be resized without affecting future sections. Resets beat count and applies optional settings.
 
 **Properties:**
 - Length (ticks)
 - Events for each track
-
-## Separator
-
-Can be inserted between pages to divide the song into parts. All songs start with a separator.
-
-**Properties:**
-- Title
-- Tempo (BPM, optional)
-- Meter (optional): time signature (beats per bar), for highlighting bar lines
+- Optional:
+  - Title
+  - Tempo (BPM)
+  - Meter (beats per bar): for highlighting bar lines
 
 ## Event
 
-A point in time in a pattern. Performs an action on the current note playing in the track. Events with no data are automatically deleted.
+A point in time in a track. Performs an action on the current note playing in the track. Events with no data are automatically deleted.
 
 **Properties:**
 - Time (ticks)
