@@ -23,7 +23,7 @@ A complete self-contained music file.
 A single audio waveform used to generate sound for Notes. Each track behaves independently as a separate sampler.
 
 **Properties:**
-- ID: any two capital letters or digits for identifying the sample
+- Name: first two characters are used to abbreviate for events
 - Color
 - Waveform, sample rate, channels
 - Interpolation mode (Smooth, Crunchy)
@@ -62,7 +62,7 @@ A point in time in a track. Performs an action on the current note playing in th
 
 **Properties:**
 - Time (ticks)
-- Sample ID: if given, restart note. Empty to continue previous.
+- Sample: if given, restart note. Empty to continue previous.
 - Pitch: Empty to keep previous.
 - Volume: 0-100. Empty to keep previous.
 - Special:
