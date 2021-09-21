@@ -10,7 +10,7 @@
 A complete self-contained music file.
 
 **Properties:**
-- Master volume
+- Global volume
 - Section loop start, end: when the end section is complete, loop back to start section
 
 **Contains:**
