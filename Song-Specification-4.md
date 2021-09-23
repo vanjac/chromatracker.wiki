@@ -34,6 +34,8 @@ A single audio waveform used to generate sound for Notes. Each track behaves ind
 - Finetune
 - Special
   - Fade out rate
+- Other ideas... (TODO)
+  - NNA
 
 ## Track
 
@@ -43,6 +45,9 @@ A channel for playing Notes. One note can be playing at a time per track. New no
 - Volume
 - Panning
 - Mute
+- Other ideas... (TODO)
+  - Effect chain
+  - Track groups
 
 ## Section
 
