@@ -11,7 +11,6 @@ A complete self-contained music file.
 
 **Properties:**
 - Global volume
-- Section loop start, end: when the end section is complete, loop back to start section
 
 **Contains:**
 - Samples
@@ -30,8 +29,7 @@ A single audio waveform used to generate sound for Notes. Each track behaves ind
 - Loop mode (Once, Forward, Ping-pong): Once plays only the loop section once. The other modes play from the beginning and loop forever.
 - Loop start, loop end
 - Volume
-- Transpose
-- Finetune
+- Tuning (transpose + finetune)
 - Special
   - Fade out rate
 - Other ideas... (TODO)
@@ -56,6 +54,7 @@ Divides song into parts. Each section contains a sequence of events per track, a
 **Properties:**
 - Length (ticks)
 - Events for each track
+- Next section: section to play after this, usually next in the sequence but can also loop/skip
 - Optional:
   - Title
   - Tempo (BPM)
