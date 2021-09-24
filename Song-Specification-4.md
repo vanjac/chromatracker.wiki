@@ -30,10 +30,8 @@ A single audio waveform used to generate sound for Notes. Each track behaves ind
 - Loop start, loop end
 - Volume
 - Tuning (transpose + finetune)
-- Special
-  - Fade out rate
-- Other ideas... (TODO)
-  - NNA
+- New Note Action (Stop, Fade, Continue): Continue is not available if sample loops
+- Fade out rate
 
 ## Track
 
