@@ -54,7 +54,7 @@ Divides song into parts. Each section contains a sequence of events per track, a
 **Properties:**
 - Length (ticks)
 - Events for each track
-- Next section: section to play after this, usually next in the sequence but can also loop/skip
+- Next section: section to play after this, usually next in the sequence but can also loop/skip/stop
 - Optional:
   - Title
   - Tempo (BPM)
