@@ -42,6 +42,7 @@ A channel for playing Notes. One note can be playing at a time per track. New no
 - Panning
 - Mute
 - Other ideas... (TODO)
+  - Impulse response
   - Effect chain
   - Track groups
 
