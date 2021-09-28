@@ -4,6 +4,8 @@
 
 - **Tick:** Smallest possible unit of time. 192 ticks per beat. The length of a tick changes based on tempo.
 - **Pitch:** Measured in semitones. Note pitches range 10 octaves (120 notes) from C-0 to B-9. C-5 is "middle C."
+- **Volume:** In dB. Special value -inf is supported for muting.
+- **Velocity:** 0 to 1, follows a rough exponential curve.
 
 ## Song
 
@@ -66,8 +68,8 @@ A point in time in a track. Performs an action on the current note playing in th
 **Properties:**
 - Time (ticks)
 - Sample: if given, restart note. Empty to continue previous.
-- Pitch: Empty to keep previous.
-- Volume: 0-100. Empty to keep previous.
+- Pitch (empty to keep previous)
+- Velocity (empty to keep previous)
 - Special:
   - Fade out: use sample fade setting
   - Slide: Glide/fade to next event.
