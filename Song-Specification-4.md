@@ -59,6 +59,8 @@ Divides song into parts. Each section contains a sequence of events per track, a
   - Title
   - Tempo (BPM)
   - Meter (beats per bar): for highlighting bar lines
+- Other ideas... (TODO)
+  - Special: Fade In/Out, slide tempo
 
 ## Event
 
