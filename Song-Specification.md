@@ -4,7 +4,7 @@
 
 - **Tick:** Smallest possible unit of time. 192 ticks per beat. The length of a tick changes based on tempo.
 - **Pitch:** Measured in semitones. Note pitches range 10 octaves (120 notes) from C-0 to B-9. C-5 is "middle C."
-- **Velocity:** 0 to 1, follows roughly exponential curve.
+- **Velocity:** 0 to 1, follows quadratic curve.
 
 ## Song
 
