@@ -18,7 +18,7 @@ Units:
     - `+0x01` `1B` RESERVED
     - `+0x02` `2B` Num objects
 - For each object (sum of object counts for each type)
-    - `4B` Object offset in file (0 for none)
+    - `4B` Object offset in file
 - END
 
 ## Objects
